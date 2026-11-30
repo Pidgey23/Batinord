@@ -45,17 +45,6 @@ surtout sur mobile, où le client appelle souvent depuis son jardin, la tête le
 HTML, CSS et JavaScript vanilla (modules ES), **Vite** en multi-pages avec partiels **Handlebars**
 (header, footer, champs de formulaire… écrits une seule fois). Services gratuits : Leaflet + OpenStreetMap, Formspree, GitHub Pages.
 
-## Lancer le projet
-
-```bash
-npm install
-npm run dev       # serveur local : http://localhost:5173/Batinord/
-npm run build     # site final dans dist/
-npm run images    # régénère les images optimisées depuis img-src/
-```
-
-Le déploiement est automatique : chaque push sur `main` construit le site et le publie sur GitHub Pages
-(`.github/workflows/deploy.yml`).
 
 ## Crédits
 
