@@ -10,7 +10,7 @@ const photos = lireJson('./scripts/photos.json');
 
 export const site = {
   nom: "Bâti'Nord",
-  url: 'https://pidgey23.github.io/batinord/',
+  url: 'https://pidgey23.github.io/Batinord/',
   telephone: '069 00 00 00',
   telephoneLien: '+3269000000',
   email: 'contact@batinord-demo.be',

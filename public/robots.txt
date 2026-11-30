@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pidgey23.github.io/batinord/sitemap.xml
+Sitemap: https://pidgey23.github.io/Batinord/sitemap.xml

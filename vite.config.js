@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import handlebars from 'vite-plugin-handlebars';
 import { site, pages } from './site.config.js';
 
-const BASE = '/batinord/';
+const BASE = '/Batinord/';
 
 export default defineConfig({
   base: BASE,
