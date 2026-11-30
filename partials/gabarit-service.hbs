@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    {{> head}}
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/components.css" />
+    <link rel="stylesheet" href="/src/css/pages/service.css" />
+    <script type="application/ld+json">{{{page.jsonld}}}</script>
+  </head>
+
+  <body class="page-service">
+    {{> header}}
+    {{> page-service}}
+    {{> footer}}
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/src/js/service.js"></script>
+  </body>
+</html>

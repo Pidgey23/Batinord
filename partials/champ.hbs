@@ -1,0 +1,17 @@
+<div class="champ{{#if classe}} {{classe}}{{/if}}">
+  <label class="champ__libelle" for="{{nom}}">{{libelle}}{{#unless requis}} <span class="champ__facultatif">(facultatif)</span>{{/unless}}</label>
+  {{#if aide}}<p class="champ__aide" id="aide-{{nom}}">{{aide}}</p>{{/if}}
+  <div class="champ__saisie">
+    {{#if (egal type "textarea")}}
+    <textarea class="champ__input" id="{{nom}}" name="{{nom}}" rows="4" {{#if requis}}required{{/if}} aria-describedby="err-{{nom}}{{#if aide}} aide-{{nom}}{{/if}}" placeholder="{{placeholder}}"></textarea>
+    {{else}}
+    <input class="champ__input" id="{{nom}}" name="{{nom}}" type="{{#if type}}{{type}}{{else}}text{{/if}}"
+      {{#if requis}}required{{/if}} {{#if inputmode}}inputmode="{{inputmode}}"{{/if}} {{#if autocomplete}}autocomplete="{{autocomplete}}"{{/if}}
+      {{#if min}}min="{{min}}"{{/if}} {{#if max}}max="{{max}}"{{/if}} {{#if maxlength}}maxlength="{{maxlength}}"{{/if}} {{#if liste}}list="{{liste}}"{{/if}}
+      {{#if placeholder}}placeholder="{{placeholder}}"{{/if}} {{#if erreur}}data-erreur="{{erreur}}"{{/if}}
+      aria-describedby="err-{{nom}}{{#if aide}} aide-{{nom}}{{/if}}" />
+    {{/if}}
+    {{#if unite}}<span class="champ__unite" aria-hidden="true">{{unite}}</span>{{/if}}
+  </div>
+  <p class="champ__erreur" id="err-{{nom}}" hidden></p>
+</div>

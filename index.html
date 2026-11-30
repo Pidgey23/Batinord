@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    {{> head}}
+    <link rel="preload" as="image" type="image/avif" imagesrcset="/img/toiture-800.avif 800w, /img/toiture-1200.avif 1200w, /img/toiture-1920.avif 1920w" imagesizes="100vw" fetchpriority="high" />
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/components.css" />
+    <link rel="stylesheet" href="/src/css/pages/accueil.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RoofingContractor",
+        "name": "Bâti'Nord Toitures & Façades",
+        "description": "Entreprise familiale de toiture et façade à Tournai (entreprise fictive, projet démo).",
+        "url": "{{site.url}}",
+        "image": "{{site.url}}img/toiture-1200.webp",
+        "telephone": "{{site.telephoneLien}}",
+        "email": "{{site.email}}",
+        "foundingDate": "2008",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "{{site.rue}}",
+          "postalCode": "{{site.codePostal}}",
+          "addressLocality": "{{site.ville}}",
+          "addressRegion": "Hainaut",
+          "addressCountry": "BE"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 50.5946, "longitude": 3.4085 },
+        "areaServed": {
+          "@type": "GeoCircle",
+          "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 50.6056, "longitude": 3.3878 },
+          "geoRadius": "40000"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "07:30",
+          "closes": "17:30"
+        },
+        "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "87" },
+        "priceRange": "€€"
+      }
+    </script>
+  </head>
+
+  <body class="page-accueil">
+    {{> header}}
+
+    <main id="contenu">
+      <!-- ================= HERO : PLANS DE CHANTIER ================= -->
+      <!-- Quatre plans plein écran en coupes franches ; un mot du titre change avec eux -->
+      <section class="hero" data-hero>
+        <div class="hero__plans">
+          <picture class="hero__plan est-actif">
+            <source type="image/avif" srcset="/img/toiture-800.avif 800w, /img/toiture-1200.avif 1200w, /img/toiture-1920.avif 1920w" sizes="100vw" />
+            <source type="image/webp" srcset="/img/toiture-800.webp 800w, /img/toiture-1200.webp 1200w, /img/toiture-1920.webp 1920w" sizes="100vw" />
+            <img src="/img/toiture-1200.webp" alt="Toiture en ardoises avec lucarnes à pignon" width="1920" height="1280" fetchpriority="high" />
+          </picture>
+          <picture class="hero__plan">
+            <source type="image/avif" srcset="/img/facade-800.avif 800w, /img/facade-1200.avif 1200w, /img/facade-1920.avif 1920w" sizes="100vw" />
+            <source type="image/webp" srcset="/img/facade-800.webp 800w, /img/facade-1200.webp 1200w, /img/facade-1920.webp 1920w" sizes="100vw" />
+            <img src="/img/facade-1200.webp" alt="Façade en briques d'une maison au soleil couchant" width="1920" height="1280" fetchpriority="low" />
+          </picture>
+          <picture class="hero__plan">
+            <source type="image/avif" srcset="/img/zinguerie-800.avif 800w, /img/zinguerie-1200.avif 1200w, /img/zinguerie-1920.avif 1920w" sizes="100vw" />
+            <source type="image/webp" srcset="/img/zinguerie-800.webp 800w, /img/zinguerie-1200.webp 1200w, /img/zinguerie-1920.webp 1920w" sizes="100vw" />
+            <img src="/img/zinguerie-1200.webp" alt="Gouttière en zinc au bord d'un toit sous un ciel gris" width="1920" height="1280" fetchpriority="low" />
+          </picture>
+          <picture class="hero__plan">
+            <source type="image/avif" srcset="/img/isolation-800.avif 800w, /img/isolation-1200.avif 1200w, /img/isolation-1920.avif 1920w" sizes="100vw" />
+            <source type="image/webp" srcset="/img/isolation-800.webp 800w, /img/isolation-1200.webp 1200w, /img/isolation-1920.webp 1920w" sizes="100vw" />
+            <img src="/img/isolation-1200.webp" alt="Isolant posé entre les chevrons d'un grenier" width="1920" height="1280" fetchpriority="low" />
+          </picture>
+        </div>
+
+        <div class="hero__contenu">
+          <div class="hero__segments" role="group" aria-label="Plans du diaporama">
+            <button class="hero__segment" type="button" aria-label="Voir le plan 1 : toit" data-hero-segment="0"><span></span></button>
+            <button class="hero__segment" type="button" aria-label="Voir le plan 2 : façade" data-hero-segment="1"><span></span></button>
+            <button class="hero__segment" type="button" aria-label="Voir le plan 3 : gouttière" data-hero-segment="2"><span></span></button>
+            <button class="hero__segment" type="button" aria-label="Voir le plan 4 : grenier" data-hero-segment="3"><span></span></button>
+          </div>
+
+          <h1 class="hero__titre">
+            <span class="sr-only">Votre toit entre de bonnes mains.</span>
+            <span aria-hidden="true">Votre <span class="hero__fente"><span class="hero__mots" data-hero-mots><span>toit</span><span>façade</span><span>gouttière</span><span>grenier</span><span>toit</span></span></span><br />entre de <em>bonnes mains.</em></span>
+          </h1>
+
+          <div class="hero__bas">
+            <p class="hero__intro">Couvreurs à Tournai depuis 2008&nbsp;: toitures, gouttières, isolation et façades, à 40&nbsp;km à la ronde. Une équipe familiale, un seul interlocuteur.</p>
+            <div class="hero__actions">
+              <a class="btn hero__btn" href="{{base}}devis.html">Demander un devis <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+              <a class="lien-fleche" href="{{base}}realisations.html">Voir nos chantiers <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Bandeau de confiance : une seule ligne, façon panneau de chantier -->
+      <ul class="confiance" aria-label="Nos engagements">
+        <li>Devis gratuit sous 48&nbsp;h</li>
+        <li>Assurance RC décennale</li>
+        <li>Garantie 10&nbsp;ans</li>
+        <li>Noté <strong>4,9/5</strong> par nos clients</li>
+      </ul>
+
+      <!-- ================= SERVICES ================= -->
+      <section class="services section" id="services" aria-labelledby="services-titre" data-services>
+        <div class="conteneur services__grille">
+          <h2 class="titre-section services__titre" id="services-titre">Six métiers, <em>un seul interlocuteur.</em></h2>
+
+          <ul class="bandes" role="list" data-bandes>
+            <li>
+              <a class="bande" href="{{base}}services/toiture.html">
+                {{> photo nom="toiture" alt="" classe="bande__photo" sizes="(max-width: 1320px) 100vw, 1320px"}}
+                <span class="bande__nom">Tuiles &amp; ardoises</span>
+                <span class="bande__desc">Rénovation complète, réparation, remplacement de tuiles et d'ardoises naturelles ou en fibrociment.</span>
+                <svg class="icon bande__fleche" aria-hidden="true"><use href="/img/icons.svg#i-arrow-up-right" /></svg>
+              </a>
+            </li>
+            <li>
+              <a class="bande" href="{{base}}services/toiture-plate.html">
+                {{> photo nom="toiture-plate" alt="" classe="bande__photo" sizes="(max-width: 1320px) 100vw, 1320px"}}
+                <span class="bande__nom">Toitures plates</span>
+                <span class="bande__desc">Membrane EPDM ou roofing bitumineux, pour un toit plat, une annexe ou un garage enfin étanches.</span>
+                <svg class="icon bande__fleche" aria-hidden="true"><use href="/img/icons.svg#i-arrow-up-right" /></svg>
+              </a>
+            </li>
+            <li>
+              <a class="bande" href="{{base}}services/zinguerie.html">
+                {{> photo nom="zinguerie" alt="" classe="bande__photo" sizes="(max-width: 1320px) 100vw, 1320px"}}
+                <span class="bande__nom">Zinguerie</span>
+                <span class="bande__desc">Gouttières, descentes d'eau, solins et noues en zinc, posés et soudés sur mesure.</span>
+                <svg class="icon bande__fleche" aria-hidden="true"><use href="/img/icons.svg#i-arrow-up-right" /></svg>
+              </a>
+            </li>
+            <li>
+              <a class="bande" href="{{base}}services/isolation.html">
+                {{> photo nom="isolation" alt="" classe="bande__photo" sizes="(max-width: 1320px) 100vw, 1320px"}}
+                <span class="bande__nom">Isolation</span>
+                <span class="bande__desc">Isolation de toiture par l'extérieur (sarking) ou entre chevrons : la première rénovation énergétique à faire.</span>
+                <svg class="icon bande__fleche" aria-hidden="true"><use href="/img/icons.svg#i-arrow-up-right" /></svg>
+              </a>
+            </li>
+            <li>
+              <a class="bande" href="{{base}}services/facade.html">
+                {{> photo nom="facade" alt="" classe="bande__photo" sizes="(max-width: 1320px) 100vw, 1320px"}}
+                <span class="bande__nom">Façades</span>
+                <span class="bande__desc">Nettoyage, hydrofuge, rejointoyage et isolation de façade avec finition crépi.</span>
+                <svg class="icon bande__fleche" aria-hidden="true"><use href="/img/icons.svg#i-arrow-up-right" /></svg>
+              </a>
+            </li>
+            <li>
+              <a class="bande bande--urgence" href="{{base}}services/urgence.html">
+                {{> photo nom="urgence" alt="" classe="bande__photo" sizes="(max-width: 1320px) 100vw, 1320px"}}
+                <span class="bande__nom">Urgences</span>
+                <span class="bande__desc">Tuiles envolées, infiltration après un orage : bâchage et mise hors d'eau sous 24 à 48&nbsp;h.</span>
+                <svg class="icon bande__fleche" aria-hidden="true"><use href="/img/icons.svg#i-arrow-up-right" /></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= CHIFFRES (phrase qui s'allume) ================= -->
+      <section class="chiffres section" aria-label="Bâti'Nord en chiffres">
+        <p class="chiffres__phrase conteneur" data-mots>
+          En <strong data-compteur="{{anneesDepuis 2008}}">{{anneesDepuis 2008}}</strong> ans, nous avons rénové
+          <strong data-compteur="1200">1&nbsp;200</strong> toitures, à <strong data-compteur="40">40</strong> kilomètres autour de Tournai,
+          avec une équipe de <strong data-compteur="8">8</strong> personnes qui connaît chaque clocher du Tournaisis.
+        </p>
+      </section>
+
+      <!-- ================= AVANT / APRÈS ================= -->
+      <section class="chantier-phare section" aria-labelledby="chantier-titre">
+        <div class="conteneur">
+          <h2 class="titre-section chantier-phare__titre" id="chantier-titre" data-apparition>Le même toit, <em>trois jours plus tard.</em></h2>
+
+          <figure class="chantier-phare__figure" data-apparition>
+            <div class="avant-apres" data-avant-apres>
+              {{> photo nom="tuiles-apres" alt="Après : tuiles en terre cuite propres et traitées" classe="avant-apres__apres" sizes="(max-width: 1320px) 100vw, 1320px"}}
+              {{> photo nom="tuiles-avant" alt="Avant : tuiles couvertes de mousse et de lichen" classe="avant-apres__avant" sizes="(max-width: 1320px) 100vw, 1320px"}}
+              <span class="avant-apres__etiquette avant-apres__etiquette--avant">Avant</span>
+              <span class="avant-apres__etiquette avant-apres__etiquette--apres">Après</span>
+              <span class="avant-apres__poignee" aria-hidden="true"></span>
+              <input class="avant-apres__range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : faites glisser pour révéler la toiture rénovée" />
+            </div>
+            <figcaption class="chantier-phare__legende">
+              <p><strong>Démoussage et hydrofuge</strong>, maison des années 1960 à Templeuve. 110&nbsp;m² de tuiles en terre cuite, trois jours de chantier.</p>
+              <a class="lien-fleche" href="{{base}}realisations.html">Tous nos chantiers <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= COMMENT ÇA SE PASSE ================= -->
+      <section class="etapes section" aria-labelledby="etapes-titre">
+        <div class="conteneur">
+          <h2 class="titre-section etapes__titre" id="etapes-titre" data-apparition>Comment ça <em>se passe.</em></h2>
+          <ol class="etapes__liste" role="list" data-etapes>
+            <li class="etape">
+              <h3 class="etape__titre">Vous nous appelez.</h3>
+              <p class="etape__texte">Par téléphone ou via le formulaire. Julie note votre projet et fixe une visite à votre convenance.</p>
+            </li>
+            <li class="etape">
+              <h3 class="etape__titre">On vient voir, <em>gratuitement.</em></h3>
+              <p class="etape__texte">Marc monte sur le toit, prend les mesures et des photos, et vous explique ce qu'il a vu. Sans jargon.</p>
+            </li>
+            <li class="etape">
+              <h3 class="etape__titre">Vous recevez un devis clair.</h3>
+              <p class="etape__texte">Sous 48&nbsp;h après la visite : poste par poste, matériaux nommés, TVA à 6&nbsp;% quand elle s'applique.</p>
+            </li>
+            <li class="etape">
+              <h3 class="etape__titre">On pose, on nettoie, <em>on réceptionne.</em></h3>
+              <p class="etape__texte">Le chantier démarre à la date convenue. À la fin, on fait le tour ensemble et on vous remet la garantie décennale.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= AVIS ================= -->
+      <section class="avis" aria-labelledby="avis-titre" data-avis>
+        <div class="avis__fond" aria-hidden="true">
+          {{> photo nom="maison-brique" alt="" classe="avis__photo" sizes="100vw"}}
+        </div>
+        <div class="conteneur avis__inner">
+          <h2 class="avis__titre" id="avis-titre">Ils nous ont confié <em>leur toit.</em></h2>
+
+          <div class="avis__piste">
+            <figure class="avis__item est-actif">
+              <blockquote><p>Une fuite un dimanche soir, une bâche posée le lundi matin et le toit refait trois semaines plus tard. On a eu affaire à des gens sérieux du début à la fin.</p></blockquote>
+              <figcaption>Martine D., Mouscron · Réparation après tempête</figcaption>
+            </figure>
+            <figure class="avis__item">
+              <blockquote><p>Le devis était le plus détaillé des trois que nous avions demandés. Et la facture finale correspondait au centime près.</p></blockquote>
+              <figcaption>Olivier et Sarah V., Ath · Isolation sarking</figcaption>
+            </figure>
+            <figure class="avis__item">
+              <blockquote><p>Chantier propre, équipe ponctuelle, et Julie nous a aidés à monter le dossier de primes. On recommande sans hésiter.</p></blockquote>
+              <figcaption>Jean-Marc L., Péruwelz · Toiture en tuiles</figcaption>
+            </figure>
+            <figure class="avis__item">
+              <blockquote><p>Nos gouttières débordaient à chaque averse. Tout a été remplacé en zinc en deux jours, sans une trace dans le jardin.</p></blockquote>
+              <figcaption>Nadia B., Antoing · Zinguerie</figcaption>
+            </figure>
+          </div>
+
+          <div class="avis__controles">
+            <p class="avis__compteur" aria-live="polite"><span data-avis-courant>1</span>&nbsp;/&nbsp;<span data-avis-total>4</span></p>
+            <div class="avis__barre" aria-hidden="true"><span data-avis-barre></span></div>
+            <button class="avis__suivant" type="button" aria-label="Avis suivant" data-avis-suivant>
+              <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg>
+            </button>
+          </div>
+          <p class="avis__note">Note moyenne de 4,9/5 sur 87 avis (avis fictifs, projet démo).</p>
+        </div>
+      </section>
+
+      <!-- ================= MINI-ESTIMATEUR ================= -->
+      <section class="estimateur section" aria-labelledby="estimateur-titre" data-estimateur>
+        <div class="conteneur estimateur__inner">
+          <h2 class="titre-section estimateur__titre" id="estimateur-titre" data-apparition>Votre budget <em>en 30 secondes.</em></h2>
+
+          <form class="estimateur__phrase" data-estimateur-form>
+            J'ai
+            <label class="sr-only" for="est-type">Type de travaux</label>
+            <select class="trou" id="est-type" name="type">
+              <option value="toiture">une toiture en pente</option>
+              <option value="toiture-plate">une toiture plate</option>
+              <option value="isolation">une toiture à isoler</option>
+              <option value="facade">une façade</option>
+              <option value="zinguerie">des gouttières</option>
+            </select>
+            d'environ
+            <label class="sr-only" for="est-surface">Surface ou longueur</label>
+            <input class="trou" id="est-surface" name="surface" type="number" inputmode="numeric" min="5" max="999" value="80" />
+            <span data-est-unite>m²</span>,
+            à refaire avec
+            <label class="sr-only" for="est-materiau">Matériau ou technique</label>
+            <select class="trou" id="est-materiau" name="materiau"></select>.
+          </form>
+
+          <p class="estimateur__resultat" aria-live="polite" data-est-resultat>Comptez entre <strong>…</strong> et <strong>…</strong> TVAC.</p>
+          <p class="estimateur__note">Estimation indicative, TVA à 6&nbsp;% pour un logement de plus de 10&nbsp;ans. Seul le devis établi après visite fait foi.</p>
+          <a class="btn" href="{{base}}devis.html" data-est-lien>Affiner avec un devis gratuit <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+        </div>
+      </section>
+
+      {{> cta-devis}}
+    </main>
+
+    {{> footer}}
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/src/js/accueil.js"></script>
+  </body>
+</html>

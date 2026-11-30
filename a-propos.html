@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    {{> head}}
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/components.css" />
+    <link rel="stylesheet" href="/src/css/pages/pages.css" />
+  </head>
+
+  <body class="page-apropos">
+    {{> header}}
+
+    <main id="contenu">
+      <section class="page-tete conteneur">
+        <h1 class="page-tete__titre">Une affaire de famille, <em>un seul interlocuteur.</em></h1>
+        <p class="page-tete__intro">Bâti'Nord, c'est Marc, Julie et six couvreurs qui connaissent les toits du Tournaisis par cœur. Une petite équipe, choisie pour rester proche de chaque chantier.</p>
+      </section>
+
+      <!-- ================= HISTOIRE ================= -->
+      <section class="section" aria-labelledby="histoire-titre">
+        <div class="conteneur deux-colonnes">
+          <div class="texte-courant">
+            <h2 class="titre-section bloc-titre" id="histoire-titre" data-apparition>Trente ans <em>sur les toits.</em></h2>
+            <p><strong>Marc Delvaux</strong> a posé sa première ardoise à dix-huit ans, comme apprenti chez un couvreur de Kain. Quinze ans plus tard, il connaît chaque type de toiture de la région, des maisons ouvrières en tuiles aux fermes en carré du Hainaut.</p>
+            <p>En 2008, il fonde Bâti'Nord avec une idée simple&nbsp;: un chantier, un interlocuteur, et un toit rendu propre. Les clients le recommandent à leurs voisins, l'équipe s'agrandit.</p>
+            <p>En 2020, sa fille <strong>Julie</strong> le rejoint pour la gestion, les devis et les dossiers de primes. Marc reste sur les toits&nbsp;; Julie s'occupe du reste. Depuis, chaque client sait qui appeler.</p>
+          </div>
+          <div class="histoire__photo photo-douce" aria-hidden="true">
+            {{> photo nom="equipe-pose" alt="" sizes="(max-width: 900px) 100vw, 50vw"}}
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HISTOIRE : LE TOIT SE CONSTRUIT ================= -->
+      <section class="construction section" aria-labelledby="construction-titre" data-construction>
+        <div class="conteneur">
+          <h2 class="titre-section construction__titre" id="construction-titre">Notre histoire, <em>pièce par pièce.</em></h2>
+          <div class="construction__grille">
+            <div class="construction__dessin">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Dessin technique d'une maison dont le toit se construit à chaque étape de notre histoire">
+                <g class="construction__couche" data-couche="0"><path d="M70 290V170M330 290V170M60 290h280" /></g>
+                <g class="construction__couche" data-couche="1"><path d="M50 172 200 52l150 120M200 52v118M70 170h260M125 112l75 58M275 112l-75 58" /></g>
+                <g class="construction__couche" data-couche="2"><path class="fin" d="M76 152l124-99M95 168l105-86M224 53l124 99M200 82l105 86M89 141 200 52M109 125l91-73" /></g>
+                <g class="construction__couche construction__isolant" data-couche="3"><path d="M84 160 200 67l116 93" /></g>
+                <g class="construction__couche" data-couche="4"><path class="epais" d="M40 176 200 44l160 132" /><path class="fin" d="M62 158l138-114M84 140 200 44M106 122 200 44M338 158 200 44M316 140 200 44M294 122 200 44" /></g>
+                <g class="construction__couche" data-couche="5"><path d="M262 96V60h26v57" /><path class="fumee" d="M268 50c6-10 16-6 14-16M280 46c4-8 12-6 10-14" /></g>
+                <g class="construction__couche" data-couche="6"><path d="M32 176h20v8H32zM348 176h20v8h-20zM42 184v106M358 184v106" /></g>
+                <g class="construction__couche construction__fenetres" data-couche="7"><rect x="110" y="200" width="44" height="54" /><rect x="246" y="200" width="44" height="54" /><rect x="180" y="215" width="40" height="75" /></g>
+              </svg>
+            </div>
+            <ol class="construction__etapes" role="list">
+              <li class="construction__etape"><p class="construction__annee">1995</p><p><strong>Les fondations.</strong> Marc débute comme apprenti couvreur à Kain, où il apprend la pose de l'ardoise au crochet.</p></li>
+              <li class="construction__etape"><p class="construction__annee">2008</p><p><strong>La charpente.</strong> Il fonde Bâti'Nord à Tournai, avec un ouvrier et une camionnette.</p></li>
+              <li class="construction__etape"><p class="construction__annee">2012</p><p><strong>Les lattes.</strong> Le dépôt de la chaussée de Willemeau, avec son atelier pour façonner le zinc.</p></li>
+              <li class="construction__etape"><p class="construction__annee">2015</p><p><strong>L'isolant.</strong> Premiers chantiers de sarking : la toiture rénovée et isolée en une seule fois.</p></li>
+              <li class="construction__etape"><p class="construction__annee">2018</p><p><strong>La couverture.</strong> La garantie décennale, appliquée à tous nos chantiers.</p></li>
+              <li class="construction__etape"><p class="construction__annee">2020</p><p><strong>La cheminée qui fume.</strong> Julie rejoint son père pour la gestion, les devis et les primes.</p></li>
+              <li class="construction__etape"><p class="construction__annee">2024</p><p><strong>Les gouttières.</strong> Le millième toit, une maison de maître du centre de Tournai.</p></li>
+              <li class="construction__etape"><p class="construction__annee">Aujourd'hui</p><p><strong>La maison est habitée.</strong> Huit personnes, pour des chantiers à 40&nbsp;km autour de Tournai.</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <!-- ================= ÉQUIPE ================= -->
+      <section class="section" aria-labelledby="equipe-titre">
+        <div class="conteneur">
+          <h2 class="titre-section bloc-titre" id="equipe-titre" data-apparition>L'équipe <em>sur le terrain.</em></h2>
+          <div class="equipe">
+            <div class="equipe__noms">
+              <div class="membre" data-apparition>
+                <h3 class="membre__nom">Marc Delvaux</h3>
+                <p class="membre__role">Fondateur et couvreur. C'est lui qui vient faire la visite et le métré.</p>
+              </div>
+              <div class="membre" data-apparition>
+                <h3 class="membre__nom">Julie Delvaux</h3>
+                <p class="membre__role">Gestion, devis et primes. C'est elle qui vous rappelle sous 48&nbsp;h.</p>
+              </div>
+              <p class="couvreurs" data-apparition>Et Kevin, Thomas, Mehdi, Bruno, Arnaud et Lucas, <em>six couvreurs</em> formés à la maison.</p>
+            </div>
+            <div class="equipe__photo photo-douce" aria-hidden="true">
+              {{> photo nom="couvreurs" alt="" sizes="(max-width: 900px) 100vw, 45vw"}}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GARANTIES ================= -->
+      <section class="section" aria-labelledby="garanties-titre">
+        <div class="conteneur">
+          <h2 class="titre-section bloc-titre" id="garanties-titre" data-apparition>Assurés, <em>et ça se prouve.</em></h2>
+          <ul class="garanties" role="list">
+            <li class="garantie" data-apparition>
+              <p class="garantie__ligne"><span class="garantie__nom">RC décennale</span><span class="comparaison__points" aria-hidden="true"></span><span class="garantie__valeur">10 ans</span></p>
+              <p>Obligatoire en Belgique depuis 2018 pour les travaux de logement soumis à l'intervention d'un architecte. Nous l'appliquons à tous nos chantiers de couverture, et l'attestation vous est remise avec le devis.</p>
+            </li>
+            <li class="garantie" data-apparition>
+              <p class="garantie__ligne"><span class="garantie__nom">RC professionnelle</span><span class="comparaison__points" aria-hidden="true"></span><span class="garantie__valeur">Pendant le chantier</span></p>
+              <p>Elle couvre les dommages qui pourraient être causés chez vous ou chez vos voisins pendant les travaux.</p>
+            </li>
+            <li class="garantie" data-apparition>
+              <p class="garantie__ligne"><span class="garantie__nom">Entreprise enregistrée</span><span class="comparaison__points" aria-hidden="true"></span><span class="garantie__valeur">BCE {{site.bce}}</span></p>
+              <p>Inscrite à la Banque-Carrefour des Entreprises (numéro fictif, projet démo), condition pour vous facturer la TVA à 6&nbsp;%.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= ENGAGEMENTS ================= -->
+      <section class="section" aria-labelledby="engagements-titre">
+        <div class="conteneur">
+          <h2 class="titre-section bloc-titre" id="engagements-titre" data-apparition>Ce à quoi <em>nous tenons.</em></h2>
+          <div class="engagements">
+            <article class="engagement" data-apparition>
+              <div class="engagement__photo photo-douce" aria-hidden="true">{{> photo nom="maison-brique" alt="" sizes="(max-width: 760px) 100vw, 50vw"}}</div>
+              <div>
+                <h3 class="engagement__titre">Un chantier <em>propre.</em></h3>
+                <p>Bâches au sol, abords protégés, déchets évacués chaque jour. À la fin, on balaie, on ramasse les clous à l'aimant, et on vous rend votre jardin.</p>
+              </div>
+            </article>
+            <article class="engagement" data-apparition>
+              <div class="engagement__photo photo-douce" aria-hidden="true">{{> photo nom="toit-tuiles" alt="" sizes="(max-width: 760px) 100vw, 50vw"}}</div>
+              <div>
+                <h3 class="engagement__titre">Des délais <em>tenus.</em></h3>
+                <p>La date de début est fixée par écrit. Si la météo nous arrête, on vous prévient la veille, et la toiture n'est jamais laissée ouverte.</p>
+              </div>
+            </article>
+            <article class="engagement" data-apparition>
+              <div class="engagement__photo photo-douce" aria-hidden="true">{{> photo nom="maison-creme" alt="" sizes="(max-width: 760px) 100vw, 50vw"}}</div>
+              <div>
+                <h3 class="engagement__titre">Un seul <em>interlocuteur.</em></h3>
+                <p>Du premier appel à la réception, vous parlez à Julie ou à Marc. Pas de centrale téléphonique, pas de sous-traitant inconnu sur votre toit.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {{> cta-devis}}
+    </main>
+
+    {{> footer}}
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/src/js/a-propos.js"></script>
+  </body>
+</html>

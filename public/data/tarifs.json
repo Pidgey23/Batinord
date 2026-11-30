@@ -1,0 +1,55 @@
+{
+  "toiture": {
+    "unite": "m²",
+    "surfaceDefaut": 80,
+    "min": 10,
+    "forfait": [900, 1800],
+    "materiaux": {
+      "ardoise-naturelle": { "libelle": "de l'ardoise naturelle", "min": 125, "max": 165 },
+      "ardoise-fibrociment": { "libelle": "de l'ardoise fibrociment", "min": 90, "max": 120 },
+      "tuile-terre-cuite": { "libelle": "des tuiles en terre cuite", "min": 100, "max": 135 },
+      "tuile-beton": { "libelle": "des tuiles en béton", "min": 80, "max": 105 }
+    }
+  },
+  "toiture-plate": {
+    "unite": "m²",
+    "surfaceDefaut": 40,
+    "min": 5,
+    "forfait": [500, 1000],
+    "materiaux": {
+      "epdm": { "libelle": "une membrane EPDM", "min": 75, "max": 105 },
+      "roofing": { "libelle": "du roofing bitumineux", "min": 65, "max": 90 }
+    }
+  },
+  "isolation": {
+    "unite": "m²",
+    "surfaceDefaut": 80,
+    "min": 10,
+    "forfait": [400, 900],
+    "materiaux": {
+      "sarking": { "libelle": "un isolant par l'extérieur", "min": 85, "max": 120 },
+      "entre-chevrons": { "libelle": "un isolant entre chevrons", "min": 45, "max": 70 }
+    }
+  },
+  "facade": {
+    "unite": "m²",
+    "surfaceDefaut": 100,
+    "min": 10,
+    "forfait": [600, 1400],
+    "materiaux": {
+      "nettoyage-hydrofuge": { "libelle": "un nettoyage et un hydrofuge", "min": 18, "max": 30 },
+      "rejointoyage": { "libelle": "un rejointoyage complet", "min": 45, "max": 70 },
+      "isolation-crepi": { "libelle": "une isolation et un crépi", "min": 110, "max": 150 }
+    }
+  },
+  "zinguerie": {
+    "unite": "m",
+    "surfaceDefaut": 25,
+    "min": 3,
+    "forfait": [250, 600],
+    "materiaux": {
+      "zinc": { "libelle": "du zinc", "min": 75, "max": 110 },
+      "zinc-descentes": { "libelle": "du zinc, descentes comprises", "min": 95, "max": 135 }
+    }
+  }
+}

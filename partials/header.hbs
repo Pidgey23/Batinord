@@ -1,0 +1,45 @@
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+{{> bandeau-urgence}}
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="logo" href="{{base}}" aria-label="{{site.nom}}, retour à l'accueil">
+      <svg class="logo__toit" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 22 20 4l18 18" /><path d="M9 22 20 11l11 11" /></svg>
+      <span class="logo__nom">Bâti'Nord</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <ul class="nav__liste">
+        <li class="nav__item nav__item--deroulant">
+          <button class="nav__lien nav__bouton{{#if estActif.services}} est-actif{{/if}}" type="button" aria-expanded="false" aria-controls="menu-services" data-sous-menu>
+            Services <svg class="icon icon--sm" aria-hidden="true"><use href="/img/icons.svg#i-chevron-down" /></svg>
+          </button>
+          <ul class="nav__sous-menu" id="menu-services">
+            {{#each site.services}}
+            <li><a href="{{@root.base}}services/{{slug}}.html" {{#if (egal slug @root.page.service.slug)}}aria-current="page"{{/if}}>{{nom}}</a></li>
+            {{/each}}
+          </ul>
+        </li>
+        <li class="nav__item"><a class="nav__lien" href="{{base}}realisations.html" {{#if estActif.realisations}}aria-current="page"{{/if}}>Réalisations</a></li>
+        <li class="nav__item"><a class="nav__lien" href="{{base}}primes-tva.html" {{#if estActif.primes}}aria-current="page"{{/if}}>Primes &amp; TVA</a></li>
+        <li class="nav__item"><a class="nav__lien" href="{{base}}a-propos.html" {{#if estActif.apropos}}aria-current="page"{{/if}}>À propos</a></li>
+        <li class="nav__item"><a class="nav__lien" href="{{base}}contact.html" {{#if estActif.contact}}aria-current="page"{{/if}}>Contact</a></li>
+        <li class="nav__item nav__item--urgence">
+          <a class="nav__urgence" href="{{base}}services/urgence.html"><span class="point-urgence" aria-hidden="true"></span>Urgence</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Activer le mode sombre">
+        <svg class="icon icon--soleil" aria-hidden="true"><use href="/img/icons.svg#i-sun" /></svg>
+        <svg class="icon icon--lune" aria-hidden="true"><use href="/img/icons.svg#i-moon" /></svg>
+      </button>
+      <a class="pastille" href="{{base}}devis.html" {{#if estActif.devis}}aria-current="page"{{/if}}>Devis gratuit</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu" data-menu-toggle>
+        <span class="menu-toggle__barre"></span><span class="menu-toggle__barre"></span>
+      </button>
+    </div>
+  </div>
+</header>

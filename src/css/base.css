@@ -1,0 +1,241 @@
+/* ==========================================================
+   BASE : variables, reset, typographie
+   ========================================================== */
+
+:root {
+  /* Couleurs de la charte */
+  --ardoise: #23403b;
+  --papier: #f3f4f1;
+  --zinc: #dde3de;
+  --encre: #18211f;
+  --orange: #c7784a;
+  --brique: #a8352b;
+  --nuit: #0f1615;
+
+  /* Rôles (thème clair) */
+  --fond: var(--papier);
+  --fond-2: #e4e8e3;
+  --texte: var(--encre);
+  --texte-doux: #4a5753;
+  --ligne: rgba(35, 64, 59, 0.16);
+  --accent: #9a4a24;          /* cuivre assombri : lisible sur fond clair */
+  --accent-deco: var(--orange);
+  --urgence: var(--brique);
+  --btn-fond: var(--encre);   /* bouton « encre sur papier » */
+  --btn-texte: var(--papier);
+  --header-fond: rgba(243, 244, 241, 0.86);
+  --ombre: 0 18px 40px -24px rgba(15, 22, 21, 0.45);
+  --accent-photo: #f0a77a;    /* accent posé sur une photo sombre */
+  --urgence-photo: #f2a090;
+  --urgence-clair: #e06f5e;   /* rouge urgence sur fond sombre */
+
+  /* Typographie */
+  --f-titre: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-texte: 'Source Sans 3', system-ui, sans-serif;
+
+  /* Espacements et mise en page */
+  --gouttiere: clamp(1rem, 4vw, 3rem);
+  --large: 1320px;
+  --section: clamp(5rem, 12vw, 10rem);
+  --rayon: 3px;
+  --rayon-pastille: 999px;
+  --header-h: 72px;
+
+  /* Fondu doux des photos sur les quatre bords */
+  --fondu-bords: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+
+  /* Puce de liste : petit chevron de toit, repris du logo */
+  --puce-toit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M1.5 9 8 2.5 14.5 9' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* Animation */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duree: 0.6s;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --fond: var(--nuit);
+  --fond-2: #18221f;
+  --texte: #e7ece9;
+  --texte-doux: #a0aea9;
+  --ligne: rgba(221, 227, 222, 0.14);
+  --accent: #e3956a;
+  --btn-fond: var(--papier);
+  --btn-texte: var(--encre);
+  --header-fond: rgba(15, 22, 21, 0.82);
+  --ombre: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* ---------- Reset léger ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--f-texte);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+  overflow-x: clip;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* Grain photo discret sur les fonds sombres */
+[data-theme='dark'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+/* ---------- Typographie ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--f-titre);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* Le mot accent des grands titres : italique, couleur chantier */
+h1 em,
+h2 em,
+h3 em,
+.accent {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.titre-section {
+  font-size: clamp(2.6rem, 1.6rem + 4.5vw, 5.5rem);
+  text-transform: uppercase;
+}
+
+/* ---------- Accessibilité ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--btn-fond);
+  color: var(--btn-texte);
+  border-radius: var(--rayon);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-deco);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Icônes Lucide (sprite) ---------- */
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--sm {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

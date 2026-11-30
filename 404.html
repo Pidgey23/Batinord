@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    {{> head}}
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/components.css" />
+    <link rel="stylesheet" href="/src/css/pages/pages.css" />
+  </head>
+
+  <body class="page-introuvable">
+    {{> header}}
+
+    <main id="contenu" class="page-404 conteneur">
+      <h1 class="page-404__titre">Cette page s'est envolée. <em>Pas votre toit.</em></h1>
+      <p class="page-404__texte">L'adresse est peut-être mal tapée, ou la page a été déplacée. Voici de quoi retrouver votre chemin.</p>
+      <div class="page-404__liens">
+        <a class="btn" href="{{base}}">Retour à l'accueil <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+        <a class="lien-fleche" href="{{base}}realisations.html">Nos chantiers <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+        <a class="lien-fleche" href="{{base}}devis.html">Demander un devis <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+      </div>
+      <p class="page-404__mot" aria-hidden="true">404</p>
+    </main>
+
+    {{> footer}}
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

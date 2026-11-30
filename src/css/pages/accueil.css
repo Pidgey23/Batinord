@@ -1,0 +1,666 @@
+/* ==========================================================
+   ACCUEIL
+   ========================================================== */
+
+/* ---------- Hero « plans de chantier » : coupes franches, un mot qui change ---------- */
+.hero {
+  position: relative;
+  height: max(600px, 100svh);
+  max-height: 1000px;
+  overflow: hidden;
+  background: var(--encre);
+  color: var(--papier);
+  isolation: isolate;
+}
+
+.hero__plan,
+.hero__plan img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Coupe franche : pas de fondu, le plan suivant apparaît d'un coup */
+.hero__plan {
+  z-index: -2;
+  opacity: 0;
+}
+
+.hero__plan.est-actif {
+  opacity: 1;
+}
+
+/* Léger recul de caméra pendant chaque plan */
+.hero__plan.est-actif img {
+  animation: hero-plan 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes hero-plan {
+  from { transform: scale(1.12); }
+  to { transform: scale(1.02); }
+}
+
+/* Dégradé pour la lisibilité du header et du titre */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(12, 16, 20, 0.55), transparent 28%),
+    linear-gradient(to top, rgba(12, 16, 20, 0.88), rgba(12, 16, 20, 0.1) 62%);
+}
+
+.hero__contenu {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: min(100% - 2 * var(--gouttiere), 1480px);
+  margin-inline: auto;
+  padding: calc(var(--header-h) + 1.25rem) 0 clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* Quatre segments façon « stories » : celui en cours se remplit */
+.hero__segments {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  width: min(100%, 20rem);
+}
+
+.hero__segment {
+  padding: 0.6rem 0;
+}
+
+.hero__segment span {
+  position: relative;
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(247, 247, 245, 0.3);
+}
+
+.hero__segment span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform-origin: left;
+  transform: scaleX(var(--rempli, 0));
+}
+
+.hero__segment:hover span {
+  background: rgba(247, 247, 245, 0.55);
+}
+
+.hero__titre {
+  margin-top: auto;
+  font-size: clamp(3.2rem, 1.4rem + 6.6vw, 9rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.hero__titre em {
+  color: var(--accent-photo);
+}
+
+/* La fente : un seul mot visible, qui roule comme un compteur */
+.hero__fente {
+  display: inline-block;
+  height: 0.95em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hero__mots {
+  display: flex;
+  flex-direction: column;
+  font-style: italic;
+  color: var(--accent-photo);
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.hero__mots span {
+  height: 0.95em;
+  line-height: 0.95;
+}
+
+.hero__bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem 3rem;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.hero__intro {
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  color: rgba(247, 247, 245, 0.85);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+/* Bouton clair sur la photo (le hero est toujours sombre) */
+.hero__btn {
+  background: var(--papier);
+  color: var(--encre);
+  border-color: var(--papier);
+}
+
+.hero .lien-fleche {
+  color: var(--papier);
+}
+
+/* Header posé sur le hero : texte clair tant qu'on n'a pas défilé */
+.page-accueil .site-header:not(.est-defile) {
+  color: var(--papier);
+}
+
+.page-accueil .site-header:not(.est-defile) .nav__urgence {
+  color: var(--urgence-photo);
+}
+
+.page-accueil .site-header:not(.est-defile) .pastille:hover {
+  background: var(--papier);
+  border-color: var(--papier);
+  color: var(--encre);
+}
+
+@media (max-width: 1080px) {
+  /* Menu mobile ouvert : le header reprend ses couleurs normales */
+  body.menu-ouvert.page-accueil .site-header {
+    color: var(--texte);
+  }
+}
+
+/* Mobile : le hero s'arrête au-dessus de la barre Appeler / Devis */
+@media (max-width: 760px) {
+  .hero {
+    /* hauteur d'écran − barre du bas − bandeau d'urgence au-dessus */
+    height: max(560px, calc(100svh - 4.4rem - 2.4rem - env(safe-area-inset-bottom)));
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__titre {
+    font-size: clamp(2.8rem, 13vw, 4rem);
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Bandeau de confiance ---------- */
+.confiance {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem clamp(1.75rem, 4vw, 3.5rem);
+  width: min(100% - 2 * var(--gouttiere), var(--large));
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--texte-doux);
+}
+
+.confiance li {
+  display: flex;
+  align-items: center;
+}
+
+.confiance strong {
+  color: var(--texte);
+  margin-inline: 0.25em;
+}
+
+@media (max-width: 640px) {
+  .confiance {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .confiance li + li::before {
+    display: none;
+  }
+}
+
+/* ---------- Services : six bandes, celle du centre de l'écran s'ouvre ---------- */
+.services__titre {
+  max-width: 16ch;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.bandes {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.bande {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: end;
+  gap: 0 1.5rem;
+  height: clamp(4.75rem, 7vw, 6rem);
+  padding: 1rem clamp(1.1rem, 2.5vw, 2rem);
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: var(--ardoise);
+  color: var(--papier);
+  text-decoration: none;
+  transition: height 0.8s var(--ease);
+}
+
+.bande__photo,
+.bande__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bande__photo {
+  opacity: 0.32;
+  transform: scale(1.08);
+  transition: opacity 0.8s, transform 1.4s var(--ease);
+}
+
+/* Dégradé pour la lisibilité du texte */
+.bande::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 16, 20, 0.82), rgba(12, 16, 20, 0.15) 60%);
+  pointer-events: none;
+}
+
+.bande__nom,
+.bande__desc,
+.bande__fleche {
+  position: relative;
+  z-index: 1;
+}
+
+.bande__nom {
+  font-family: var(--f-titre);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.bande__desc {
+  grid-column: 1;
+  max-width: 34rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: rgba(247, 247, 245, 0.85);
+  transition: max-height 0.6s var(--ease), opacity 0.5s, margin 0.6s var(--ease);
+}
+
+.bande__fleche {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  width: clamp(1.6rem, 2.5vw, 2.2rem);
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition: opacity 0.4s, transform 0.5s var(--ease);
+}
+
+.bande.est-ouverte {
+  height: min(62vh, 34rem);
+}
+
+.bande.est-ouverte .bande__photo {
+  opacity: 1;
+  transform: none;
+}
+
+.bande.est-ouverte .bande__desc {
+  max-height: 6rem;
+  margin-top: 0.6rem;
+  opacity: 1;
+}
+
+.bande.est-ouverte .bande__fleche {
+  opacity: 1;
+  transform: none;
+  color: var(--orange);
+}
+
+.bande--urgence.est-ouverte .bande__nom {
+  color: var(--urgence-photo);
+}
+
+.bande:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .bande.est-ouverte {
+    height: min(56vh, 26rem);
+  }
+}
+
+/* Sans JavaScript : toutes les bandes restent ouvertes et lisibles */
+html:not(.js) .bande {
+  height: auto;
+  min-height: 14rem;
+}
+
+html:not(.js) .bande .bande__photo,
+html:not(.js) .bande .bande__desc,
+html:not(.js) .bande .bande__fleche {
+  opacity: 1;
+  max-height: none;
+  transform: none;
+}
+
+/* ---------- Chiffres : la phrase s'allume au défilement ---------- */
+.chiffres__phrase {
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.6rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  max-width: 22ch;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.chiffres__phrase strong {
+  font-weight: 700;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+}
+
+.js .chiffres__phrase .mot {
+  opacity: 0.16;
+  transition: opacity 0.35s;
+}
+
+.js .chiffres__phrase .mot.est-allume {
+  opacity: 1;
+}
+
+.chiffres__phrase strong.est-allume {
+  color: var(--accent);
+}
+
+/* ---------- Chantier phare (avant / après) ---------- */
+.chantier-phare__titre {
+  max-width: 16ch;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.chantier-phare__figure {
+  margin: 0;
+}
+
+.chantier-phare__figure .avant-apres {
+  aspect-ratio: 16 / 8;
+}
+
+.chantier-phare__legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  margin-top: 1.25rem;
+  color: var(--texte-doux);
+}
+
+.chantier-phare__legende strong {
+  color: var(--texte);
+}
+
+@media (max-width: 640px) {
+  .chantier-phare__figure .avant-apres {
+    aspect-ratio: 4 / 5;
+    margin-inline: calc(-1 * var(--gouttiere));
+    border-radius: 0;
+  }
+}
+
+/* ---------- Étapes : en escalier, comme la pente d'un toit ---------- */
+.etapes__titre {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.etapes__liste {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.etape {
+  --decalage: 0;
+  margin-left: calc(var(--decalage) * clamp(0rem, 9vw, 9rem));
+  max-width: 44rem;
+  transition: opacity 0.6s var(--ease);
+}
+
+.js .etape {
+  opacity: 0.18;
+}
+
+.etape:nth-child(2) { --decalage: 1; }
+.etape:nth-child(3) { --decalage: 2; }
+.etape:nth-child(4) { --decalage: 3; }
+
+.js .etape.est-allume {
+  opacity: 1;
+}
+
+.etape__titre {
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.8rem);
+  text-transform: uppercase;
+}
+
+.etape__texte {
+  margin-top: 0.6rem;
+  max-width: 34rem;
+  color: var(--texte-doux);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etape {
+    opacity: 1;
+  }
+}
+
+/* ---------- Avis : un seul à la fois, sur photo floutée ---------- */
+.avis {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(7rem, 16vw, 12rem);
+  color: var(--papier);
+  overflow: hidden;
+}
+
+.avis__fond {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+.avis__photo,
+.avis__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avis__photo img {
+  filter: blur(14px) brightness(0.42) saturate(0.8);
+  transform: scale(1.12);
+}
+
+.avis__inner {
+  max-width: 62rem;
+}
+
+.avis__titre {
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  text-transform: uppercase;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.avis__titre em {
+  color: var(--accent-photo);
+}
+
+.avis__piste {
+  display: grid;
+}
+
+.avis__item {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), visibility 0.8s;
+}
+
+.avis__item.est-actif {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.avis__item blockquote {
+  margin: 0;
+}
+
+.avis__item blockquote p {
+  font-family: var(--f-titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 1.1rem + 3vw, 3.6rem);
+  line-height: 1.05;
+}
+
+.avis__item blockquote p::before { content: '« '; }
+.avis__item blockquote p::after { content: ' »'; }
+
+.avis__item figcaption {
+  margin-top: 1.5rem;
+  font-weight: 600;
+  color: rgba(247, 247, 245, 0.78);
+}
+
+.avis__controles {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.avis__compteur {
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2rem;
+}
+
+.avis__barre {
+  flex: 1;
+  max-width: 16rem;
+  height: 2px;
+  background: rgba(247, 247, 245, 0.25);
+  overflow: hidden;
+}
+
+.avis__barre span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--orange);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.avis__suivant {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1.5px solid rgba(247, 247, 245, 0.6);
+  border-radius: 50%;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.avis__suivant:hover {
+  background: var(--papier);
+  border-color: var(--papier);
+  color: var(--encre);
+}
+
+.avis__note {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: rgba(247, 247, 245, 0.65);
+}
+
+/* ---------- Mini-estimateur : phrase à trous ---------- */
+.estimateur__inner {
+  max-width: 64rem;
+}
+
+.estimateur__titre {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.estimateur__phrase {
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 1.1rem + 2.6vw, 3.3rem);
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.estimateur__phrase .trou,
+.estimateur__phrase [data-est-unite] {
+  text-transform: none;
+}
+
+.estimateur__resultat {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.7rem);
+}
+
+.estimateur__resultat strong {
+  font-family: var(--f-titre);
+  font-size: 1.5em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.estimateur__note {
+  margin: 0.75rem 0 2rem;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}

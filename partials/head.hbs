@@ -1,0 +1,31 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{page.titre}}</title>
+<meta name="description" content="{{page.description}}" />
+<meta name="theme-color" content="#23403B" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_BE" />
+<meta property="og:site_name" content="{{site.nom}}" />
+<meta property="og:title" content="{{page.titre}}" />
+<meta property="og:description" content="{{page.description}}" />
+<meta property="og:image" content="{{site.url}}img/toiture-1200.webp" />
+
+<!-- Polices : Barlow Condensed (titres) + Source Sans 3 (texte) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" />
+
+<!-- Thème appliqué avant l'affichage pour éviter le flash -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+    document.documentElement.classList.toggle('tactile', matchMedia('(hover: none) and (pointer: coarse)').matches);
+  })();
+</script>

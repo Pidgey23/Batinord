@@ -1,0 +1,12 @@
+<fieldset class="champ champ--choix" id="grp-{{nom}}" {{#if requis}}data-requis{{/if}} {{#if erreur}}data-erreur="{{erreur}}"{{/if}} aria-describedby="err-{{nom}}">
+  <legend class="champ__libelle">{{legende}}{{#unless requis}} <span class="champ__facultatif">({{#if multiple}}plusieurs choix possibles, {{/if}}facultatif)</span>{{else}}{{#if multiple}} <span class="champ__facultatif">(plusieurs choix possibles)</span>{{/if}}{{/unless}}</legend>
+  <div class="choix">
+    {{#each (options options)}}
+    <label class="choix__option">
+      <input type="{{#if ../multiple}}checkbox{{else}}radio{{/if}}" name="{{../nom}}" value="{{v}}" />
+      <span>{{l}}</span>
+    </label>
+    {{/each}}
+  </div>
+  <p class="champ__erreur" id="err-{{nom}}" hidden></p>
+</fieldset>

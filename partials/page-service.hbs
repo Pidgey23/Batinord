@@ -1,0 +1,150 @@
+<main id="contenu" class="service-page{{#if page.service.urgence}} service-page--urgence{{/if}}">
+  {{#with page.service}}
+
+  <!-- ================= HERO ================= -->
+  <section class="service-hero">
+    <div class="service-hero__haut">
+      <nav class="fil" aria-label="Fil d'Ariane">
+        <ol class="fil__liste" role="list">
+          <li><a href="{{@root.base}}">Accueil</a></li>
+          <li><a href="{{@root.base}}#services">Services</a></li>
+          <li><span aria-current="page">{{nomLong}}</span></li>
+        </ol>
+      </nav>
+      <h1 class="service-hero__titre">{{{titre}}}</h1>
+      <div class="service-hero__intro">
+        <p>{{intro}}</p>
+        {{#if urgence}}
+        <p class="urgence-appel">
+          <span class="urgence-appel__libelle"><span class="point-urgence" aria-hidden="true"></span>Appelez-nous, c'est le plus rapide</span>
+          <a class="urgence-appel__numero tel-lien" href="tel:{{@root.site.telephoneLien}}" data-tel>{{@root.site.telephone}}</a>
+        </p>
+        <a class="lien-fleche" href="{{@root.base}}devis.html?type=urgence">Ou décrivez le problème en ligne <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+        {{else}}
+        <div class="service-hero__actions">
+          <a class="btn" href="{{@root.base}}devis.html?type={{slug}}">Demander un devis <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+          <a class="lien-fleche" href="{{@root.base}}realisations.html?type={{slug}}">Voir nos chantiers <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+    <div class="service-hero__photo" data-parallaxe>
+      {{> photo nom=photo alt=photoAlt sizes="100vw" eager=true}}
+    </div>
+  </section>
+
+  <!-- ================= CE QUE NOUS FAISONS ================= -->
+  <section class="section prestations-section" aria-labelledby="prestations-titre">
+    <div class="conteneur">
+      <h2 class="titre-section prestations__titre" id="prestations-titre" data-apparition>Ce que <em>nous faisons.</em></h2>
+      <dl class="prestations">
+        {{#each prestations}}
+        <div class="prestation" data-apparition>
+          <dt class="prestation__nom">{{nom}}</dt>
+          <dd class="prestation__texte">{{texte}}</dd>
+        </div>
+        {{/each}}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= SIGNES D'ALERTE / GESTES D'URGENCE ================= -->
+  <section class="section signes-section" aria-labelledby="signes-titre">
+    <div class="conteneur signes">
+      <div class="signes__photo" aria-hidden="true">
+        {{> photo nom=photoSignes alt="" sizes="(max-width: 900px) 100vw, 45vw"}}
+      </div>
+      <div class="signes__contenu">
+        {{#if urgence}}
+        <h2 class="titre-section signes__titre" id="signes-titre" data-apparition>{{{gestesTitre}}}</h2>
+        <ul class="gestes" role="list">
+          {{#each gestes}}
+          <li class="geste" data-apparition>
+            <h3 class="geste__nom">{{nom}}</h3>
+            <p>{{texte}}</p>
+          </li>
+          {{/each}}
+        </ul>
+        <p class="assurance" data-apparition>
+          <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-shield-check" /></svg>
+          <span><strong>Pensez à votre assurance.</strong> {{assurance}}</span>
+        </p>
+        {{else}}
+        <h2 class="titre-section signes__titre" id="signes-titre" data-apparition>{{{signesTitre}}}</h2>
+        <ul class="signes__liste" role="list">
+          {{#each signes}}
+          <li data-apparition>{{this}}</li>
+          {{/each}}
+        </ul>
+        <p class="signes__conseil" data-apparition>Un doute&nbsp;? Nous venons voir gratuitement et vous montrons les photos de ce que nous avons constaté.</p>
+        {{/if}}
+      </div>
+    </div>
+  </section>
+
+  {{#if materiaux}}
+  <!-- ================= MATÉRIAUX ================= -->
+  <section class="section materiaux-section" aria-labelledby="materiaux-titre">
+    <div class="conteneur">
+      <h2 class="titre-section materiaux__titre" id="materiaux-titre" data-apparition>{{{materiauxTitre}}}</h2>
+      <ul class="materiaux" role="list">
+        {{#each materiaux}}
+        <li class="materiau" data-apparition>
+          <p class="materiau__ligne">
+            <span class="materiau__nom">{{nom}}</span>
+            <span class="materiau__points" aria-hidden="true"></span>
+            <span class="materiau__duree">{{duree}}</span>
+          </p>
+          <p class="materiau__texte">{{texte}}</p>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+  {{/if}}
+
+  {{#unless urgence}}
+  <!-- ================= RÉALISATIONS (depuis realisations.json) ================= -->
+  <section class="section realisations-section" aria-labelledby="realisations-titre">
+    <div class="conteneur">
+      <div class="realisations-section__tete">
+        <h2 class="titre-section" id="realisations-titre" data-apparition>Quelques chantiers <em>récents.</em></h2>
+        <a class="lien-fleche" href="{{@root.base}}realisations.html?type={{slug}}">Tous nos chantiers <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+      </div>
+      <div class="chantiers-mini" data-realisations="{{slug}}" data-max="3"></div>
+    </div>
+  </section>
+  {{/unless}}
+
+  <!-- ================= FAQ ================= -->
+  <section class="section faq-section" aria-labelledby="faq-titre">
+    <div class="conteneur faq">
+      <h2 class="titre-section faq__titre" id="faq-titre" data-apparition>Vos questions, <em>nos réponses.</em></h2>
+      <div class="faq__liste">
+        {{#each faq}}
+        <details class="faq__item" data-apparition>
+          <summary class="faq__question">{{q}}<span class="faq__signe" aria-hidden="true"></span></summary>
+          <div class="faq__reponse"><p>{{r}}</p></div>
+        </details>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUTRES MÉTIERS ================= -->
+  <nav class="section autres-metiers" aria-labelledby="autres-titre">
+    <div class="conteneur">
+      <h2 class="titre-section autres-metiers__titre" id="autres-titre" data-apparition>Nos autres <em>métiers.</em></h2>
+      <ul class="autres-metiers__liste" role="list">
+        {{#each @root.site.services}}
+        {{#unless (egal slug ../slug)}}
+        <li><a href="{{@root.base}}services/{{slug}}.html">{{nom}}<svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-up-right" /></svg></a></li>
+        {{/unless}}
+        {{/each}}
+      </ul>
+    </div>
+  </nav>
+
+  {{> cta-devis type=slug}}
+  {{/with}}
+</main>

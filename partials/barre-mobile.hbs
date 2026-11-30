@@ -1,0 +1,16 @@
+<!-- Barre d'action fixe : uniquement sur petits écrans / appareils tactiles -->
+{{#unless page.devis}}
+<div class="barre-mobile" data-barre-mobile>
+  <a class="barre-mobile__btn barre-mobile__btn--appel" href="tel:{{site.telephoneLien}}">
+    <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-phone" /></svg> Appeler
+  </a>
+  <a class="barre-mobile__btn barre-mobile__btn--devis" href="{{base}}devis.html">
+    Devis gratuit <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg>
+  </a>
+</div>
+
+<!-- Bouton flottant (ordinateur) -->
+<a class="bouton-flottant" href="{{base}}devis.html" data-bouton-flottant>
+  Demander un devis <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-up-right" /></svg>
+</a>
+{{/unless}}

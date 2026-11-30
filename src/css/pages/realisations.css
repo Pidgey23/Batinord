@@ -1,0 +1,434 @@
+/* ==========================================================
+   RÉALISATIONS : filtres, grille irrégulière, fiche de détail
+   ========================================================== */
+
+/* ---------- En-tête ---------- */
+.real-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.real-hero__titre {
+  font-size: clamp(3rem, 1.6rem + 5.4vw, 7rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.real-hero__intro {
+  max-width: 30rem;
+  color: var(--texte-doux);
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+}
+
+@media (max-width: 900px) {
+  .real-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Filtres : grands mots, l'actif en italique souligné ---------- */
+.filtres {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.filtres__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.filtre {
+  padding: 0.2rem 0 0.35rem;
+  font-family: var(--f-titre);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.8rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  opacity: 0.7;
+  background-image: linear-gradient(var(--accent-deco), var(--accent-deco));
+  background-repeat: no-repeat;
+  background-size: 0 3px;
+  background-position: 0 100%;
+  transition: color 0.3s, opacity 0.3s, background-size 0.45s var(--ease);
+}
+
+.filtre:hover {
+  color: var(--texte);
+  opacity: 1;
+}
+
+.filtre[aria-pressed='true'] {
+  color: var(--texte);
+  opacity: 1;
+  font-style: italic;
+  background-size: 100% 3px;
+}
+
+.filtres__bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1.75rem;
+}
+
+.filtres__commune {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.filtres__commune select {
+  appearance: none;
+  min-height: 2.75rem;
+  padding: 0.45rem 2.5rem 0.45rem 1.05rem;
+  border: 1.5px solid var(--ligne);
+  border-radius: var(--rayon-pastille);
+  background: var(--fond)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8701a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    right 0.9rem center / 0.9rem no-repeat;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filtres__commune select:hover {
+  border-color: var(--texte);
+}
+
+.filtres__compteur {
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+/* ---------- Grille irrégulière ---------- */
+.galerie-section {
+  padding-block: clamp(2rem, 4vw, 3rem) 0;
+}
+
+.galerie {
+  transition: opacity 0.22s;
+}
+
+.galerie.est-masquee {
+  opacity: 0;
+}
+
+.galerie__liste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: clamp(13rem, 20vw, 19rem);
+  grid-auto-flow: dense;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.real--grand {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.real--haut {
+  grid-row: span 2;
+}
+
+.real--large {
+  grid-column: span 2;
+}
+
+.real__bouton {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+
+.real__photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: var(--fond-2);
+}
+
+.real__photo picture,
+.real__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.real__bouton:hover img,
+.real__bouton:focus-visible img {
+  transform: scale(1.05);
+}
+
+.real__texte {
+  display: block;
+  padding-top: 0.75rem;
+}
+
+.real__titre {
+  display: block;
+  font-family: var(--f-titre);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.7rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+
+.real--grand .real__titre {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+}
+
+.real__bouton:hover .real__titre {
+  color: var(--accent);
+}
+
+.real__infos {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+}
+
+.real__badge {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .galerie__liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 15rem;
+  }
+
+  .real--haut {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .galerie__liste {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .real--grand,
+  .real--large {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .real__photo {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.galerie-vide {
+  padding: 3rem 0;
+  font-size: 1.15rem;
+}
+
+.galerie-vide[hidden] {
+  display: none;
+}
+
+.galerie-vide p {
+  margin-bottom: 1rem;
+  color: var(--texte-doux);
+}
+
+/* ---------- Fiche de détail (<dialog>) ---------- */
+.fiche {
+  width: min(100% - 2rem, 1200px);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon);
+  background: var(--fond);
+  color: var(--texte);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+  overflow: auto;
+}
+
+.fiche::backdrop {
+  background: rgba(15, 22, 21, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.fiche[open] {
+  animation: fiche-entree 0.45s var(--ease);
+}
+
+@keyframes fiche-entree {
+  from { opacity: 0; transform: translateY(20px) scale(0.985); }
+}
+
+body.fiche-ouverte {
+  overflow: hidden;
+}
+
+.fiche__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+
+.fiche__media {
+  min-height: 24rem;
+  background: var(--fond-2);
+}
+
+.fiche__media .avant-apres {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+/* Étiquettes en bas : le haut est réservé au bouton Fermer */
+.fiche .avant-apres__etiquette {
+  top: auto;
+  bottom: 1rem;
+}
+
+.fiche__photo,
+.fiche__photo picture,
+.fiche__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fiche__texte {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  padding-top: clamp(3.5rem, 5vw, 4rem);
+}
+
+.fiche__titre {
+  font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  text-transform: uppercase;
+}
+
+.fiche__infos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.fiche__infos dt {
+  font-size: 0.88rem;
+  color: var(--texte-doux);
+}
+
+.fiche__infos dd {
+  margin: 0;
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+
+.fiche__description {
+  margin-bottom: 1.75rem;
+  color: var(--texte-doux);
+}
+
+.fiche__texte .btn {
+  align-self: flex-start;
+}
+
+.fiche__nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.fiche__position {
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte-doux);
+}
+
+.fiche__fleche {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1.5px solid var(--ligne);
+  border-radius: 50%;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.fiche__fleche:hover {
+  background: var(--texte);
+  border-color: var(--texte);
+  color: var(--fond);
+}
+
+.fiche__fleche[hidden] {
+  display: none;
+}
+
+.fiche__fermer {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--fond);
+  box-shadow: 0 0 0 1px var(--ligne);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.fiche__fermer:hover {
+  background: var(--texte);
+  color: var(--fond);
+}
+
+@media (max-width: 900px) {
+  .fiche {
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .fiche__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .fiche__media {
+    min-height: 0;
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .fiche__texte {
+    padding-top: 1.75rem;
+  }
+}

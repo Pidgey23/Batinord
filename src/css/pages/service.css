@@ -1,0 +1,596 @@
+/* ==========================================================
+   PAGES SERVICES (gabarit commun)
+   ========================================================== */
+
+/* ---------- Hero court ---------- */
+.service-hero {
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+.service-hero__haut {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-areas:
+    'fil fil'
+    'titre intro';
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  width: min(100% - 2 * var(--gouttiere), 1480px);
+  margin-inline: auto;
+}
+
+.fil {
+  grid-area: fil;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+
+.fil ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.fil li + li::before {
+  content: '/';
+  margin-right: 0.35rem;
+  opacity: 0.5;
+}
+
+.fil a {
+  text-decoration: none;
+}
+
+.fil a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.fil [aria-current] {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+.service-hero__titre {
+  grid-area: titre;
+  font-size: clamp(3rem, 1.6rem + 5.4vw, 7rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.service-hero__intro {
+  grid-area: intro;
+  max-width: 32rem;
+  padding-bottom: 0.4rem;
+}
+
+.service-hero__intro > p:first-child {
+  color: var(--texte-doux);
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+}
+
+.service-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.75rem;
+}
+
+/* La photo se fond dans le fond en haut et en bas */
+.service-hero__photo {
+  position: relative;
+  height: clamp(18rem, 52vw, 40rem);
+  margin-top: clamp(-1rem, -2vw, 0rem);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+}
+
+.service-hero__photo picture {
+  position: absolute;
+  inset: -12% 0;
+  will-change: transform;
+}
+
+.service-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-theme='dark'] .service-hero__photo img {
+  filter: brightness(0.82);
+}
+
+@media (max-width: 900px) {
+  .service-hero__haut {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'fil' 'titre' 'intro';
+    align-items: start;
+  }
+}
+
+/* Urgence : le numéro en très grand */
+.urgence-appel {
+  margin: 1.75rem 0 1rem;
+}
+
+.urgence-appel__libelle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--urgence);
+}
+
+[data-theme='dark'] .urgence-appel__libelle {
+  color: var(--urgence-clair);
+}
+
+.urgence-appel__numero {
+  display: block;
+  font-family: var(--f-titre);
+  font-weight: 700;
+  font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--texte);
+}
+
+.tactile .urgence-appel__numero {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--urgence);
+  text-underline-offset: 0.12em;
+}
+
+/* ---------- Ce que nous faisons ---------- */
+.prestations__titre {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.prestations {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0;
+}
+
+.prestation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem 3rem;
+  align-items: baseline;
+}
+
+.prestation__nom {
+  font-family: var(--f-titre);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.prestation__texte {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--texte-doux);
+  font-size: 1.08rem;
+}
+
+@media (max-width: 760px) {
+  .prestation {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Signes d'alerte / gestes ---------- */
+.signes {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.signes__photo {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  aspect-ratio: 4 / 5;
+  -webkit-mask-image: var(--fondu-bords);
+  mask-image: var(--fondu-bords);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.signes__photo picture,
+.signes__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.signes__titre {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.signes__liste {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.signes__liste li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+  line-height: 1.45;
+}
+
+/* Puce : petit chevron de toit (repris du logo), discret */
+.signes__liste li::before {
+  content: '';
+  width: 0.9rem;
+  height: 0.6rem;
+  margin-top: 0.6em;
+  background: var(--texte-doux);
+  -webkit-mask: var(--puce-toit) center / contain no-repeat;
+  mask: var(--puce-toit) center / contain no-repeat;
+}
+
+.signes__conseil {
+  margin-top: 2rem;
+  max-width: 32rem;
+  color: var(--texte-doux);
+}
+
+.gestes {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.geste__nom {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.geste p {
+  color: var(--texte-doux);
+  max-width: 34rem;
+}
+
+.geste:first-child .geste__nom {
+  color: var(--urgence);
+}
+
+[data-theme='dark'] .geste:first-child .geste__nom {
+  color: var(--urgence-clair);
+}
+
+.assurance {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  margin-top: 2.5rem;
+  max-width: 36rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--rayon);
+  background: var(--fond-2);
+}
+
+.assurance .icon {
+  margin-top: 0.2rem;
+  color: var(--accent-deco);
+}
+
+@media (max-width: 900px) {
+  .signes {
+    grid-template-columns: 1fr;
+  }
+
+  .signes__photo {
+    position: relative;
+    top: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---------- Matériaux : nom … durée, en pointillés ---------- */
+.materiaux__titre {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.materiaux {
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  max-width: 62rem;
+}
+
+.materiau__ligne {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.materiau__nom {
+  font-family: var(--f-titre);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.2rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.materiau__points {
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 2px dotted var(--texte-doux);
+  opacity: 0.5;
+  transform: translateY(-0.3em);
+}
+
+.materiau__duree {
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-style: italic;
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.8rem);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.materiau__texte {
+  margin-top: 0.5rem;
+  max-width: 40rem;
+  color: var(--texte-doux);
+}
+
+@media (max-width: 560px) {
+  .materiau__ligne {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .materiau__points {
+    display: none;
+  }
+
+  .materiau__duree {
+    width: 100%;
+  }
+}
+
+/* ---------- Chantiers récents : grille irrégulière ---------- */
+.realisations-section__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.chantiers-mini {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: auto auto;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  min-height: 10rem;
+}
+
+.chantiers-mini .chantier:first-child {
+  grid-row: span 2;
+}
+
+.chantiers-mini[data-nombre='1'] {
+  grid-template-columns: 1fr;
+}
+
+.chantiers-mini[data-nombre='2'] .chantier:first-child {
+  grid-row: auto;
+}
+
+.chantier {
+  display: block;
+  text-decoration: none;
+}
+
+.chantier__photo {
+  overflow: hidden;
+  border-radius: var(--rayon);
+  aspect-ratio: 4 / 3;
+}
+
+.chantiers-mini .chantier:first-child .chantier__photo {
+  aspect-ratio: auto;
+  height: calc(100% - 4.5rem);
+  min-height: 18rem;
+}
+
+.chantier__photo picture,
+.chantier__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.chantier:hover .chantier__photo img,
+.chantier:focus-visible .chantier__photo img {
+  transform: scale(1.04);
+}
+
+.chantier__titre {
+  margin-top: 0.9rem;
+  font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.9rem);
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+
+.chantier:hover .chantier__titre {
+  color: var(--accent);
+}
+
+.chantier__infos {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+}
+
+@media (max-width: 900px) {
+  .chantiers-mini {
+    grid-template-columns: 1fr;
+  }
+
+  .chantiers-mini .chantier:first-child {
+    grid-row: auto;
+  }
+
+  .chantiers-mini .chantier:first-child .chantier__photo {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ---------- FAQ (accordéon natif <details>) ---------- */
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.faq__liste {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.faq__item {
+  border-radius: var(--rayon);
+  transition: background-color 0.3s;
+}
+
+.faq__item[open] {
+  background: var(--fond-2);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.1rem 1.2rem;
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.7rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.25s;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question:hover {
+  color: var(--accent);
+}
+
+/* Signe + qui pivote en × */
+.faq__signe {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform 0.4s var(--ease);
+}
+
+.faq__signe::before,
+.faq__signe::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--accent-deco);
+}
+
+.faq__signe::after {
+  transform: rotate(90deg);
+}
+
+.faq__item[open] .faq__signe {
+  transform: rotate(45deg);
+}
+
+.faq__reponse {
+  padding: 0 1.2rem 1.25rem;
+  max-width: 44rem;
+  color: var(--texte-doux);
+}
+
+@media (max-width: 900px) {
+  .faq {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Autres métiers ---------- */
+.autres-metiers {
+  padding-bottom: 0;
+}
+
+.autres-metiers__titre {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.autres-metiers__liste a {
+  color: var(--texte-doux);
+}
+
+.autres-metiers__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.25rem;
+}
+
+.autres-metiers__liste a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--f-titre);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.autres-metiers__liste .icon {
+  width: 0.6em;
+  height: 0.6em;
+  color: var(--accent-deco);
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition: opacity 0.3s, transform 0.4s var(--ease);
+}
+
+.autres-metiers__liste a:hover,
+.autres-metiers__liste a:focus-visible {
+  color: var(--accent);
+}
+
+.autres-metiers__liste a:hover .icon,
+.autres-metiers__liste a:focus-visible .icon {
+  opacity: 1;
+  transform: none;
+}
+
+.tactile .autres-metiers__liste .icon {
+  opacity: 1;
+  transform: none;
+}

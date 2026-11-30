@@ -1,0 +1,5 @@
+<picture class="{{classe}}">
+  <source type="image/avif" srcset="/img/{{nom}}-400.avif 400w, /img/{{nom}}-800.avif 800w, /img/{{nom}}-1200.avif 1200w" sizes="{{#if sizes}}{{sizes}}{{else}}(max-width: 760px) 100vw, 50vw{{/if}}" />
+  <source type="image/webp" srcset="/img/{{nom}}-400.webp 400w, /img/{{nom}}-800.webp 800w, /img/{{nom}}-1200.webp 1200w" sizes="{{#if sizes}}{{sizes}}{{else}}(max-width: 760px) 100vw, 50vw{{/if}}" />
+  <img src="/img/{{nom}}-800.webp" alt="{{alt}}" width="1200" height="800" loading="{{#if eager}}eager{{else}}lazy{{/if}}" decoding="async" />
+</picture>

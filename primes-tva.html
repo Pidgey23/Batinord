@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    {{> head}}
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/components.css" />
+    <link rel="stylesheet" href="/src/css/pages/pages.css" />
+  </head>
+
+  <body class="page-primes">
+    {{> header}}
+
+    <main id="contenu">
+      <section class="page-tete conteneur">
+        <h1 class="page-tete__titre">TVA à 6&nbsp;% et primes, <em>sans jargon.</em></h1>
+        <p class="page-tete__intro">Rénover sa toiture coûte moins cher qu'on ne le croit quand on connaît les bons leviers. Voici l'essentiel, expliqué simplement, et ce que nous faisons pour vous aider.</p>
+      </section>
+
+      <!-- ================= TVA 6 % ================= -->
+      <section class="section" aria-labelledby="tva-titre">
+        <div class="conteneur deux-colonnes">
+          <div class="texte-courant">
+            <h2 class="titre-section bloc-titre" id="tva-titre" data-apparition>La TVA à 6&nbsp;%, <em>au lieu de 21&nbsp;%.</em></h2>
+            <p>En Belgique, les travaux de rénovation d'un logement privé peuvent bénéficier d'un taux de TVA réduit à 6&nbsp;%. Sur une toiture, la différence se compte vite en milliers d'euros.</p>
+            <p>Les conditions principales&nbsp;:</p>
+            <ul class="liste-losanges" role="list">
+              <li>Le logement a été occupé pour la première fois il y a au moins 10&nbsp;ans.</li>
+              <li>Il est utilisé principalement comme habitation privée.</li>
+              <li>Les travaux sont facturés directement à vous, par l'entrepreneur enregistré.</li>
+              <li>Vous signez une attestation, que nous préparons avec le devis.</li>
+            </ul>
+          </div>
+
+          <div class="comparaison" data-apparition>
+            <p class="comparaison__base">Exemple pour 10&nbsp;000&nbsp;€ de travaux hors TVA</p>
+            <p class="comparaison__ligne comparaison__ligne--avant">
+              <span class="comparaison__taux">À 21&nbsp;%</span>
+              <span class="comparaison__points" aria-hidden="true"></span>
+              <span class="comparaison__montant">12&nbsp;100&nbsp;€</span>
+            </p>
+            <p class="comparaison__ligne comparaison__ligne--apres">
+              <span class="comparaison__taux">À 6&nbsp;%</span>
+              <span class="comparaison__points" aria-hidden="true"></span>
+              <span class="comparaison__montant">10&nbsp;600&nbsp;€</span>
+            </p>
+            <p class="comparaison__economie">Soit <strong>1&nbsp;500&nbsp;€</strong> de moins à payer.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PRIMES ================= -->
+      <section class="section" aria-labelledby="primes-titre">
+        <div class="conteneur texte-courant">
+          <h2 class="titre-section bloc-titre" id="primes-titre" data-apparition>Les primes régionales <em>en Wallonie.</em></h2>
+          <p>La Région wallonne soutient la rénovation énergétique des logements, notamment l'<strong>isolation de toiture</strong>. Le montant dépend en général des revenus du ménage et du type de travaux.</p>
+          <p>Les règles évoluent régulièrement&nbsp;: conditions d'accès, montants, démarches à faire avant ou après les travaux, audit logement parfois demandé. Plutôt que de vous donner des chiffres qui seront peut-être dépassés demain, nous vous renvoyons vers la source officielle.</p>
+          <p style="margin-top: 1.75rem">
+            <a class="btn btn--ghost lien-externe" href="{{page.urlPrimes}}" target="_blank" rel="noopener">
+              Consulter les primes sur le site du SPW Énergie <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-up-right" /></svg>
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= POURQUOI LA TOITURE D'ABORD ================= -->
+      <section class="section" aria-labelledby="raisons-titre">
+        <div class="conteneur">
+          <h2 class="titre-section bloc-titre" id="raisons-titre" data-apparition>Pourquoi commencer <em>par le toit&nbsp;?</em></h2>
+          <div class="raisons">
+            <div class="raison" data-apparition>
+              <h3 class="raison__titre">La chaleur monte.</h3>
+              <p>Dans une maison non isolée, jusqu'à 30&nbsp;% de la chaleur s'échappe par la toiture. C'est la plus grosse fuite, donc le gain le plus visible sur la facture.</p>
+            </div>
+            <div class="raison" data-apparition>
+              <h3 class="raison__titre">Le chantier est simple.</h3>
+              <p>Isoler des combles ou une toiture se fait sans toucher aux pièces de vie, en quelques jours, souvent sans devoir déménager quoi que ce soit.</p>
+            </div>
+            <div class="raison" data-apparition>
+              <h3 class="raison__titre">Le confort change tout de suite.</h3>
+              <p>Des chambres sous le toit enfin chaudes en hiver, et fraîches en été. C'est souvent ce que nos clients remarquent en premier.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= AIDE AU DOSSIER ================= -->
+      <section class="section" aria-labelledby="dossier-titre">
+        <div class="conteneur deux-colonnes">
+          <div class="aide-dossier__photo photo-douce" aria-hidden="true">
+            {{> photo nom="isolation-pose" alt="" sizes="(max-width: 900px) 100vw, 50vw"}}
+          </div>
+          <div class="texte-courant">
+            <h2 class="titre-section bloc-titre" id="dossier-titre" data-apparition>Nous vous aidons à constituer <em>le dossier.</em></h2>
+            <p>Julie connaît les démarches et vous évite les allers-retours. Avec chaque chantier d'isolation, nous vous remettons&nbsp;:</p>
+            <ul class="liste-losanges" role="list">
+              <li>un devis et une facture détaillés, poste par poste, avec les mentions demandées&nbsp;;</li>
+              <li>les fiches techniques des isolants posés, avec leur valeur de résistance thermique (R)&nbsp;;</li>
+              <li>des photos avant, pendant et après les travaux&nbsp;;</li>
+              <li>l'attestation pour la TVA à 6&nbsp;%, préparée et prête à signer.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="conteneur">
+        <p class="note-info">
+          <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-triangle-alert" /></svg>
+          <span><strong>Informations générales, à vérifier auprès des organismes officiels.</strong> Elles ne constituent pas un conseil fiscal et Bâti'Nord ne garantit l'obtention d'aucune prime. Dernière relecture&nbsp;: novembre 2026.</span>
+        </p>
+      </div>
+
+      {{> cta-devis type="isolation"}}
+    </main>
+
+    {{> footer}}
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

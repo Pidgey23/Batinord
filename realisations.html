@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    {{> head}}
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/components.css" />
+    <link rel="stylesheet" href="/src/css/pages/realisations.css" />
+  </head>
+
+  <body class="page-realisations">
+    {{> header}}
+
+    <main id="contenu">
+      <section class="real-hero conteneur">
+        <h1 class="real-hero__titre">Nos chantiers, <em>photos à l'appui.</em></h1>
+        <p class="real-hero__intro">Toitures, gouttières, isolation, façades : une sélection de chantiers réalisés autour de Tournai. Ouvrez-en un pour voir l'avant, l'après et les détails.</p>
+      </section>
+
+      <!-- Filtres : type de travaux (grands mots) + commune -->
+      <section class="filtres conteneur" aria-label="Filtrer les chantiers">
+        <div class="filtres__types" role="group" aria-label="Type de travaux" data-filtre-types>
+          <button type="button" class="filtre" data-type="" aria-pressed="true">Tous</button>
+          <button type="button" class="filtre" data-type="toiture" aria-pressed="false">Toitures</button>
+          <button type="button" class="filtre" data-type="toiture-plate" aria-pressed="false">Toitures plates</button>
+          <button type="button" class="filtre" data-type="zinguerie" aria-pressed="false">Zinguerie</button>
+          <button type="button" class="filtre" data-type="isolation" aria-pressed="false">Isolation</button>
+          <button type="button" class="filtre" data-type="facade" aria-pressed="false">Façades</button>
+        </div>
+        <div class="filtres__bas">
+          <label class="filtres__commune">
+            <span>Commune</span>
+            <select data-filtre-commune>
+              <option value="">Toutes les communes</option>
+            </select>
+          </label>
+          <p class="filtres__compteur" aria-live="polite" data-compteur></p>
+        </div>
+      </section>
+
+      <section class="conteneur galerie-section" aria-label="Chantiers">
+        <div class="galerie" data-galerie></div>
+        <div class="galerie-vide" data-vide hidden>
+          <p>Aucun chantier ne correspond à ces filtres pour l'instant.</p>
+          <button type="button" class="lien-fleche" data-reinitialiser>Voir tous les chantiers</button>
+        </div>
+        <noscript><p>Activez JavaScript pour afficher nos chantiers, ou <a href="{{base}}devis.html">demandez directement votre devis</a>.</p></noscript>
+      </section>
+
+      {{> cta-devis}}
+    </main>
+
+    <!-- Fiche de détail d'un chantier -->
+    <dialog class="fiche" data-fiche aria-labelledby="fiche-titre">
+      <div class="fiche__inner">
+        <div class="fiche__media" data-fiche-media></div>
+        <div class="fiche__texte">
+          <h2 class="fiche__titre" id="fiche-titre" data-fiche-titre></h2>
+          <dl class="fiche__infos" data-fiche-infos></dl>
+          <p class="fiche__description" data-fiche-description></p>
+          <a class="btn" href="{{base}}devis.html" data-fiche-devis>Un projet similaire&nbsp;? Demandez un devis <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+          <div class="fiche__nav">
+            <button type="button" class="fiche__fleche" data-fiche-precedent aria-label="Chantier précédent"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-left" /></svg></button>
+            <p class="fiche__position" data-fiche-position></p>
+            <button type="button" class="fiche__fleche" data-fiche-suivant aria-label="Chantier suivant"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></button>
+          </div>
+        </div>
+        <button type="button" class="fiche__fermer" data-fiche-fermer aria-label="Fermer la fiche du chantier">
+          <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-x" /></svg>
+        </button>
+      </div>
+    </dialog>
+
+    {{> footer}}
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/src/js/realisations.js"></script>
+  </body>
+</html>

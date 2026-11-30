@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    {{> head}}
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/components.css" />
+    <link rel="stylesheet" href="/src/css/pages/devis.css" />
+  </head>
+
+  <body class="page-devis">
+    {{> header}}
+
+    <main id="contenu" class="devis conteneur">
+      <!-- Colonne de gauche : promesse et réassurance -->
+      <aside class="devis__aside" aria-labelledby="devis-titre">
+        <h1 class="devis__titre" id="devis-titre">Votre devis, <em>gratuit et sans engagement.</em></h1>
+        <p class="devis__intro">Deux minutes pour nous décrire votre projet. Julie vous rappelle sous 48&nbsp;h pour fixer une visite&nbsp;: le métré et le devis détaillé sont offerts.</p>
+        <ul class="devis__garanties" role="list">
+          <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-clock" /></svg> Réponse sous 48&nbsp;h ouvrables</li>
+          <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-shield-check" /></svg> Assurance RC décennale</li>
+          <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-map-pin" /></svg> 40&nbsp;km autour de Tournai</li>
+        </ul>
+        <p class="devis__tel">Vous préférez parler à quelqu'un&nbsp;?<br />
+          <a class="tel-lien" href="tel:{{site.telephoneLien}}" data-tel>{{site.telephone}}</a>, {{site.horaires}}.</p>
+      </aside>
+
+      <!-- Formulaire multi-étapes -->
+      <div class="devis__form-zone">
+        <div class="brouillon" data-brouillon hidden>
+          <p>Nous avons retrouvé votre demande en cours.</p>
+          <button class="lien-fleche" type="button" data-recommencer>Recommencer à zéro</button>
+        </div>
+
+        <!-- Progression : les noms des étapes, l'active soulignée, la barre suit l'étape -->
+        <nav class="progression" aria-label="Étapes de la demande" data-progression>
+          <ol class="progression__etapes" role="list">
+            <li><button type="button" data-aller="0">Travaux</button></li>
+            <li><button type="button" data-aller="1">Projet</button></li>
+            <li><button type="button" data-aller="2">Lieu</button></li>
+            <li><button type="button" data-aller="3">Coordonnées</button></li>
+          </ol>
+          <div class="progression__barre" aria-hidden="true"><span data-barre></span></div>
+        </nav>
+        <p class="sr-only" aria-live="polite" data-annonce></p>
+
+        <form class="devis-form" novalidate data-devis-form>
+          <!-- ================= ÉTAPE 1 : TYPE DE TRAVAUX ================= -->
+          <section class="etape-form" data-etape="0" aria-labelledby="titre-etape-0">
+            <h2 class="etape-form__titre" id="titre-etape-0" tabindex="-1">Quels travaux&nbsp;?</h2>
+            <fieldset class="champ" id="grp-types" data-requis data-erreur="Choisissez au moins un type de travaux." aria-describedby="err-types">
+              <legend class="champ__libelle">Choisissez un ou plusieurs types de travaux</legend>
+              <div class="types">
+                <label class="type">
+                  <input type="checkbox" name="types" value="toiture" />
+                  <span class="type__nom">Tuiles &amp; ardoises</span>
+                  <span class="type__desc">Rénovation, réparation, remplacement</span>
+                  <svg class="icon type__coche" aria-hidden="true"><use href="/img/icons.svg#i-check" /></svg>
+                </label>
+                <label class="type">
+                  <input type="checkbox" name="types" value="toiture-plate" />
+                  <span class="type__nom">Toiture plate</span>
+                  <span class="type__desc">EPDM, roofing, annexe, garage</span>
+                  <svg class="icon type__coche" aria-hidden="true"><use href="/img/icons.svg#i-check" /></svg>
+                </label>
+                <label class="type">
+                  <input type="checkbox" name="types" value="zinguerie" />
+                  <span class="type__nom">Zinguerie</span>
+                  <span class="type__desc">Gouttières, descentes, solins</span>
+                  <svg class="icon type__coche" aria-hidden="true"><use href="/img/icons.svg#i-check" /></svg>
+                </label>
+                <label class="type">
+                  <input type="checkbox" name="types" value="isolation" />
+                  <span class="type__nom">Isolation</span>
+                  <span class="type__desc">Toiture par l'extérieur ou l'intérieur</span>
+                  <svg class="icon type__coche" aria-hidden="true"><use href="/img/icons.svg#i-check" /></svg>
+                </label>
+                <label class="type">
+                  <input type="checkbox" name="types" value="facade" />
+                  <span class="type__nom">Façade</span>
+                  <span class="type__desc">Nettoyage, rejointoyage, isolation</span>
+                  <svg class="icon type__coche" aria-hidden="true"><use href="/img/icons.svg#i-check" /></svg>
+                </label>
+                <label class="type type--urgence">
+                  <input type="checkbox" name="types" value="urgence" />
+                  <span class="type__nom">Urgence</span>
+                  <span class="type__desc">Fuite, dégâts après une tempête</span>
+                  <svg class="icon type__coche" aria-hidden="true"><use href="/img/icons.svg#i-check" /></svg>
+                </label>
+              </div>
+              <p class="champ__erreur" id="err-types" hidden></p>
+            </fieldset>
+            <p class="note-urgence" data-note-urgence hidden>
+              <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-triangle-alert" /></svg>
+              <span>Pour une fuite en cours, appelez-nous directement&nbsp;: <a class="tel-lien" href="tel:{{site.telephoneLien}}" data-tel>{{site.telephone}}</a>. Le formulaire reste possible, mais le téléphone est plus rapide.</span>
+            </p>
+          </section>
+
+          <!-- ================= ÉTAPE 2 : LE PROJET ================= -->
+          <section class="etape-form" data-etape="1" aria-labelledby="titre-etape-1" hidden>
+            <h2 class="etape-form__titre" id="titre-etape-1" tabindex="-1">Votre projet</h2>
+            <p class="estimation-recue" data-estimation hidden></p>
+            <input type="hidden" name="estimation" />
+
+            <div class="bloc-type" data-bloc="toiture" hidden>
+              <h3 class="bloc-type__titre">Tuiles &amp; ardoises</h3>
+              {{> choix nom="toiture_travaux" legende="Nature des travaux" options="renovation:Rénovation complète|reparation:Réparation|entretien:Entretien, démoussage"}}
+              {{> choix nom="toiture_materiau" legende="Couverture actuelle" options="tuiles:Tuiles|ardoises-naturelles:Ardoises naturelles|ardoises-fibrociment:Ardoises fibrociment|ne-sais-pas:Je ne sais pas"}}
+              {{> champ nom="toiture_surface" libelle="Surface approximative du toit" type="number" inputmode="numeric" min="5" max="2000" unite="m²" requis=true aide="Une estimation suffit : nous mesurerons lors de la visite." erreur="Indiquez une surface approximative (entre 5 et 2 000 m²)."}}
+              {{> choix nom="toiture_bien" legende="Type de bien" options="mitoyenne:Maison mitoyenne|3-facades:3 façades|4-facades:4 façades|immeuble:Immeuble"}}
+            </div>
+
+            <div class="bloc-type" data-bloc="toiture-plate" hidden>
+              <h3 class="bloc-type__titre">Toiture plate</h3>
+              {{> choix nom="plate_revetement" legende="Revêtement actuel" options="roofing:Roofing|epdm:EPDM|gravier:Gravier|ne-sais-pas:Je ne sais pas"}}
+              {{> champ nom="plate_surface" libelle="Surface approximative" type="number" inputmode="numeric" min="2" max="2000" unite="m²" requis=true erreur="Indiquez une surface approximative (entre 2 et 2 000 m²)."}}
+              {{> choix nom="plate_usage" legende="Il s'agit de" options="habitation:L'habitation|annexe:Une annexe, une extension|garage:Un garage, un abri"}}
+            </div>
+
+            <div class="bloc-type" data-bloc="zinguerie" hidden>
+              <h3 class="bloc-type__titre">Zinguerie</h3>
+              {{> choix nom="zinc_elements" legende="Éléments concernés" multiple=true requis=true erreur="Choisissez au moins un élément." options="gouttieres:Gouttières|descentes:Descentes d'eau|solins:Solins, noues|rives:Rives, faîtages"}}
+              {{> champ nom="zinc_longueur" libelle="Longueur approximative" type="number" inputmode="numeric" min="1" max="500" unite="m"}}
+            </div>
+
+            <div class="bloc-type" data-bloc="isolation" hidden>
+              <h3 class="bloc-type__titre">Isolation</h3>
+              {{> choix nom="isolation_combles" legende="Vos combles sont" options="amenages:Aménagés (habités)|perdus:Perdus (grenier)|ne-sais-pas:Je ne sais pas"}}
+              {{> choix nom="isolation_technique" legende="Technique envisagée" options="exterieur:Par l'extérieur (sarking)|interieur:Par l'intérieur|conseil:J'aimerais un conseil"}}
+              {{> champ nom="isolation_surface" libelle="Surface de toiture à isoler" type="number" inputmode="numeric" min="5" max="2000" unite="m²" requis=true erreur="Indiquez une surface approximative (entre 5 et 2 000 m²)."}}
+            </div>
+
+            <div class="bloc-type" data-bloc="facade" hidden>
+              <h3 class="bloc-type__titre">Façade</h3>
+              {{> choix nom="facade_travaux" legende="Travaux souhaités" multiple=true requis=true erreur="Choisissez au moins un type de travaux." options="nettoyage:Nettoyage, hydrofuge|rejointoyage:Rejointoyage|isolation:Isolation et crépi|conseil:J'aimerais un conseil"}}
+              {{> choix nom="facade_mur" legende="Nature du mur" options="brique:Brique|pierre:Pierre|crepi:Crépi|bloc:Bloc, béton"}}
+              {{> champ nom="facade_surface" libelle="Surface approximative" type="number" inputmode="numeric" min="5" max="3000" unite="m²" requis=true erreur="Indiquez une surface approximative (entre 5 et 3 000 m²)."}}
+            </div>
+
+            <div class="bloc-type" data-bloc="urgence" hidden>
+              <h3 class="bloc-type__titre">Urgence</h3>
+              {{> choix nom="urgence_probleme" legende="Que se passe-t-il ?" requis=true erreur="Dites-nous ce qui se passe." options="fuite:Une fuite, une infiltration|tuiles:Des tuiles ou ardoises envolées|gouttiere:Une gouttière arrachée|autre:Autre chose"}}
+            </div>
+
+            <div class="bloc-commun">
+              {{> choix nom="delai" legende="Quand souhaitez-vous les travaux ?" requis=true erreur="Choisissez un délai, même approximatif." options="urgent:Au plus vite|3-mois:Dans les 3 mois|6-mois:Dans les 6 mois|pas-presse:Je ne suis pas pressé"}}
+              {{> choix nom="logement_10ans" legende="Le logement a-t-il plus de 10 ans ?" options="oui:Oui|non:Non|ne-sais-pas:Je ne sais pas"}}
+              <p class="champ__aide champ__aide--apres">Si oui, les travaux peuvent bénéficier de la TVA à 6&nbsp;% au lieu de 21&nbsp;%.</p>
+              {{> champ nom="message" type="textarea" libelle="Quelque chose à ajouter ?" placeholder="Accès difficile, velux à remplacer, photos à vous envoyer…"}}
+            </div>
+          </section>
+
+          <!-- ================= ÉTAPE 3 : OÙ ? ================= -->
+          <section class="etape-form" data-etape="2" aria-labelledby="titre-etape-2" hidden>
+            <h2 class="etape-form__titre" id="titre-etape-2" tabindex="-1">Où se trouve le chantier&nbsp;?</h2>
+            <div class="ligne-champs ligne-champs--lieu">
+              {{> champ nom="code_postal" classe="champ--cp" libelle="Code postal" inputmode="numeric" autocomplete="postal-code" maxlength="5" requis=true erreur="Indiquez un code postal belge à 4 chiffres."}}
+              {{> champ nom="commune" classe="champ--commune" libelle="Commune" autocomplete="address-level2" liste="liste-communes" requis=true erreur="Indiquez la commune du chantier."}}
+            </div>
+            <datalist id="liste-communes"></datalist>
+            <p class="zone" data-zone aria-live="polite" hidden></p>
+          </section>
+
+          <!-- ================= ÉTAPE 4 : COORDONNÉES ================= -->
+          <section class="etape-form" data-etape="3" aria-labelledby="titre-etape-3" hidden>
+            <h2 class="etape-form__titre" id="titre-etape-3" tabindex="-1">Comment vous joindre&nbsp;?</h2>
+            {{> champ nom="nom" libelle="Nom et prénom" autocomplete="name" requis=true erreur="Indiquez votre nom."}}
+            <div class="ligne-champs">
+              {{> champ nom="telephone" type="tel" libelle="Téléphone" autocomplete="tel" inputmode="tel" requis=true placeholder="0470 12 34 56" erreur="Indiquez un numéro de téléphone valide (ex. 0470 12 34 56)."}}
+              {{> champ nom="email" type="email" libelle="E-mail" autocomplete="email" requis=true erreur="Indiquez une adresse e-mail valide (ex. nom@exemple.be)."}}
+            </div>
+            {{> choix nom="creneau" legende="Quand préférez-vous être rappelé ?" options="matin:Le matin|midi:Sur le temps de midi|apres-midi:L'après-midi|indifferent:Peu importe"}}
+
+            <p class="note-photos">
+              <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-mail" /></svg>
+              <span>Vous avez des photos du problème&nbsp;? Vous pourrez nous les envoyer par e-mail ou WhatsApp après votre demande&nbsp;: Julie vous indiquera comment.</span>
+            </p>
+
+            <div class="champ champ--rgpd">
+              <label class="case">
+                <input type="checkbox" id="rgpd" name="rgpd" value="oui" required data-erreur="Votre accord est nécessaire pour que nous puissions vous recontacter." aria-describedby="err-rgpd" />
+                <span>J'accepte que Bâti'Nord utilise ces informations pour me recontacter au sujet de ma demande. Elles ne sont ni revendues ni utilisées à d'autres fins (<a href="{{base}}mentions.html">mentions légales</a>).</span>
+              </label>
+              <p class="champ__erreur" id="err-rgpd" hidden></p>
+            </div>
+          </section>
+
+          <!-- ================= RÉCAPITULATIF ================= -->
+          <section class="etape-form" data-etape="4" aria-labelledby="titre-etape-4" hidden>
+            <h2 class="etape-form__titre" id="titre-etape-4" tabindex="-1">Tout est <em>juste&nbsp;?</em></h2>
+            <p class="recap__intro">Relisez votre demande avant de l'envoyer. Vous pouvez encore modifier chaque partie.</p>
+            <div class="recap" data-recap></div>
+            <p class="erreur-envoi" data-erreur-envoi role="alert" hidden></p>
+          </section>
+
+          <!-- Navigation entre étapes -->
+          <div class="devis-form__nav">
+            <button class="btn btn--ghost" type="button" data-precedent hidden>
+              <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-left" /></svg> Précédent
+            </button>
+            <button class="btn" type="button" data-suivant>
+              Suivant <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg>
+            </button>
+            <button class="btn" type="submit" data-envoyer hidden>
+              Envoyer ma demande <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation -->
+        <section class="confirmation" data-confirmation hidden aria-labelledby="confirmation-titre">
+          <h2 class="confirmation__titre" id="confirmation-titre" tabindex="-1">Merci<span data-confirmation-nom></span>, <em>c'est bien reçu.</em></h2>
+          <p>Julie vous rappelle sous 48&nbsp;h ouvrables pour convenir d'une visite.</p>
+          <p>Des photos du problème&nbsp;? Envoyez-les à <a href="mailto:{{site.email}}">{{site.email}}</a> en indiquant votre nom.</p>
+          <p class="confirmation__demo">Projet démo&nbsp;: aucune demande n'a réellement été envoyée.</p>
+          <div class="confirmation__actions">
+            <a class="btn btn--ghost" href="{{base}}realisations.html">Voir nos chantiers</a>
+            <a class="lien-fleche" href="{{base}}">Retour à l'accueil <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    {{> footer}}
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/src/js/devis.js"></script>
+  </body>
+</html>

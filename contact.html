@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    {{> head}}
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/components.css" />
+    <link rel="stylesheet" href="/src/css/pages/pages.css" />
+  </head>
+
+  <body class="page-contact">
+    {{> header}}
+
+    <main id="contenu">
+      <section class="page-tete conteneur">
+        <h1 class="page-tete__titre">Parlons de <em>votre toit.</em></h1>
+        <p class="page-tete__intro">Un appel, un e-mail ou un passage au dépôt&nbsp;: Julie vous répond et organise la visite. Pour un devis, le formulaire en ligne est le plus rapide.</p>
+      </section>
+
+      <!-- ================= COORDONNÉES ================= -->
+      <section class="section" aria-label="Nos coordonnées">
+        <dl class="conteneur coordonnees">
+          <div class="coordonnee" data-apparition>
+            <dt>Téléphone</dt>
+            <dd>
+              <a class="coordonnee__valeur tel-lien" href="tel:{{site.telephoneLien}}" data-tel>{{site.telephone}}</a>
+              <p class="coordonnee__plus">Pour une urgence (fuite, tempête), le téléphone reste le plus rapide.</p>
+            </dd>
+          </div>
+          <div class="coordonnee" data-apparition>
+            <dt>E-mail</dt>
+            <dd>
+              <a class="coordonnee__valeur coordonnee__valeur--petit" href="mailto:{{site.email}}">{{site.email}}</a>
+              <p class="coordonnee__plus">Idéal pour nous envoyer des photos de votre toiture.</p>
+            </dd>
+          </div>
+          <div class="coordonnee" data-apparition>
+            <dt>Dépôt et bureau</dt>
+            <dd>
+              <address class="coordonnee__valeur coordonnee__valeur--petit">{{site.rue}}<br />{{site.codePostal}} {{site.ville}}</address>
+              <a class="lien-fleche" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chauss%C3%A9e%20de%20Willemeau%2C%207500%20Tournai" target="_blank" rel="noopener">
+                Itinéraire <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-navigation" /></svg>
+              </a>
+            </dd>
+          </div>
+          <div class="coordonnee" data-apparition>
+            <dt>Horaires du bureau</dt>
+            <dd>
+              <dl class="horaires">
+                <dt>Lundi à vendredi</dt><dd>7 h 30 – 17 h 30</dd>
+                <dt>Samedi</dt><dd>Sur rendez-vous</dd>
+                <dt>Dimanche</dt><dd>Fermé, urgences au téléphone</dd>
+              </dl>
+            </dd>
+          </div>
+        </dl>
+        <div class="conteneur" style="margin-top: clamp(2.5rem, 5vw, 4rem)">
+          <a class="btn" href="{{base}}devis.html">Demander un devis en ligne <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+        </div>
+      </section>
+
+      <!-- ================= ZONE D'INTERVENTION ================= -->
+      <section class="section" aria-labelledby="zone-titre">
+        <div class="conteneur">
+          <h2 class="titre-section bloc-titre" id="zone-titre" data-apparition>Notre zone&nbsp;: <em>40&nbsp;km autour de Tournai.</em></h2>
+          <div class="zone-carte">
+            <div class="carte" data-carte data-lat="50.5905" data-lng="3.3985" data-rayon="40000">
+              <p class="carte__repli">Chargement de la carte…</p>
+            </div>
+            <div>
+              <p class="communes__intro">Nous intervenons notamment dans ces communes. Vous habitez un peu plus loin&nbsp;? Appelez-nous quand même.</p>
+              <ul class="communes" role="list">
+                {{#each page.communes}}
+                <li>{{this}}</li>
+                {{/each}}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {{> cta-devis}}
+    </main>
+
+    {{> footer}}
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/src/js/zone-map.js"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    {{> head}}
+    <meta name="robots" content="noindex, follow" />
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/components.css" />
+    <link rel="stylesheet" href="/src/css/pages/pages.css" />
+  </head>
+
+  <body class="page-mentions">
+    {{> header}}
+
+    <main id="contenu" class="conteneur section">
+      <h1 class="page-tete__titre">Mentions <em>légales.</em></h1>
+
+      <div class="mentions">
+        <p class="note-info">
+          <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-triangle-alert" /></svg>
+          <span><strong>Projet démo, entreprise fictive.</strong> Bâti'Nord n'existe pas&nbsp;: ce site est une réalisation de portfolio. Les noms, numéros, avis et chantiers sont inventés, et aucune demande de devis n'est réellement transmise.</span>
+        </p>
+
+        <h2>Éditeur du site</h2>
+        <p><strong>Bâti'Nord Toitures &amp; Façades SRL</strong> (fictive)<br />
+          {{site.rue}}, {{site.codePostal}} {{site.ville}}, Belgique<br />
+          BCE {{site.bce}} · TVA BE {{site.bce}} (numéros fictifs)<br />
+          Téléphone&nbsp;: {{site.telephone}} · E-mail&nbsp;: {{site.email}}</p>
+        <p>Responsable de la publication&nbsp;: Marc Delvaux, gérant (personnage fictif).</p>
+
+        <h2>Assurances</h2>
+        <p>Responsabilité civile professionnelle et responsabilité décennale souscrites auprès d'une compagnie d'assurance belge (fictive dans le cadre de ce projet). L'attestation est remise avec chaque devis.</p>
+
+        <h2>Hébergement</h2>
+        <p>Site hébergé par GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+
+        <h2>Données personnelles</h2>
+        <p>Les informations saisies dans le formulaire de devis servent uniquement à vous recontacter au sujet de votre demande. Dans ce projet démo, l'envoi est simulé&nbsp;: <strong>aucune donnée ne quitte votre navigateur</strong>.</p>
+        <p>Le site enregistre dans votre navigateur (stockage local, pas de cookie)&nbsp;:</p>
+        <ul>
+          <li>votre préférence de thème clair ou sombre&nbsp;;</li>
+          <li>le brouillon de votre demande de devis, pour que vous puissiez la reprendre (effacé après l'envoi ou via « Recommencer à zéro »)&nbsp;;</li>
+          <li>le fait d'avoir fermé le bandeau d'urgence, pour la durée de la visite.</li>
+        </ul>
+        <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et d'effacement de vos données. Pour la Belgique, l'autorité de contrôle est l'<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">Autorité de protection des données</a>.</p>
+
+        <h2>Services tiers</h2>
+        <ul>
+          <li>Polices de caractères&nbsp;: Google Fonts (Barlow Condensed, Source Sans&nbsp;3), chargées depuis les serveurs de Google.</li>
+          <li>Carte de la page Contact&nbsp;: Leaflet, fonds de carte © OpenStreetMap et © CARTO.</li>
+          <li>Icônes&nbsp;: Lucide (licence ISC).</li>
+        </ul>
+
+        <h2>Crédits photos</h2>
+        <p>Toutes les photos proviennent d'Unsplash et sont utilisées selon la licence Unsplash.</p>
+        <ul>
+          {{#each page.photos}}
+          <li>{{auteur}}, <a href="https://unsplash.com/photos/{{page}}" target="_blank" rel="noopener">photo sur Unsplash</a></li>
+          {{/each}}
+        </ul>
+
+        <h2>Propriété intellectuelle</h2>
+        <p>La conception, les textes et le code de ce site sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite, à l'exception des photos, qui restent soumises à la licence de leurs auteurs.</p>
+      </div>
+    </main>
+
+    {{> footer}}
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

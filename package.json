@@ -1,0 +1,22 @@
+{
+  "name": "batinord",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Bâti'Nord Toitures & Façades : site vitrine démo (entreprise fictive)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images": "node scripts/images.js"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.84.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.0",
+    "vite-plugin-handlebars": "^2.0.3"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}

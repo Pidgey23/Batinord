@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__marque">
+      <p class="site-footer__mot" aria-hidden="true">Bâti'Nord</p>
+      <p>Toitures &amp; façades à Tournai depuis 2008.<br />Une entreprise familiale, un seul interlocuteur.</p>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__titre">Nous joindre</h2>
+      <address>
+        {{site.rue}}<br />{{site.codePostal}} {{site.ville}}<br />
+        <a class="tel-lien" href="tel:{{site.telephoneLien}}" data-tel>{{site.telephone}}</a><br />
+        <a href="mailto:{{site.email}}">{{site.email}}</a>
+      </address>
+      <p class="site-footer__petit">{{site.horaires}}</p>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__titre">Nos métiers</h2>
+      <ul class="site-footer__liens">
+        {{#each site.services}}
+        <li><a href="{{@root.base}}services/{{slug}}.html">{{nom}}</a></li>
+        {{/each}}
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__titre">Zone d'intervention</h2>
+      <p>40 km autour de Tournai&nbsp;: Mouscron, Ath, Péruwelz, Leuze-en-Hainaut, Antoing, Celles, Estaimpuis…</p>
+      <ul class="site-footer__liens">
+        <li><a href="{{base}}realisations.html">Nos réalisations</a></li>
+        <li><a href="{{base}}primes-tva.html">Primes &amp; TVA 6&nbsp;%</a></li>
+        <li><a href="{{base}}devis.html">Demander un devis</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="site-footer__bas">
+    <p>© {{site.annee}} {{site.nom}} · BCE {{site.bce}} · <a href="{{base}}mentions.html">Mentions légales</a></p>
+    <p class="site-footer__demo">Projet démo, entreprise fictive. Photos Unsplash.</p>
+  </div>
+</footer>
+
+{{> barre-mobile}}

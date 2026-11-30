@@ -1,0 +1,721 @@
+/* ==========================================================
+   DEVIS : formulaire multi-étapes
+   ========================================================== */
+
+.devis {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 6vw, 5rem) var(--section);
+}
+
+/* ---------- Colonne de gauche ---------- */
+.devis__aside {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+}
+
+.devis__titre {
+  font-size: clamp(2.6rem, 1.6rem + 3.6vw, 5rem);
+  text-transform: uppercase;
+}
+
+.devis__intro {
+  margin-top: 1.5rem;
+  max-width: 28rem;
+  color: var(--texte-doux);
+  font-size: 1.1rem;
+}
+
+.devis__garanties {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  font-weight: 600;
+}
+
+.devis__garanties li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.devis__garanties .icon {
+  color: var(--accent-deco);
+}
+
+.devis__tel {
+  margin-top: 2rem;
+  color: var(--texte-doux);
+  font-size: 0.98rem;
+}
+
+.devis__tel .tel-lien {
+  font-family: var(--f-titre);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--texte);
+}
+
+@media (max-width: 960px) {
+  .devis {
+    grid-template-columns: 1fr;
+  }
+
+  .devis__aside {
+    position: static;
+  }
+
+  .devis__garanties,
+  .devis__tel {
+    display: none;
+  }
+}
+
+/* ---------- Brouillon retrouvé ---------- */
+.brouillon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--rayon);
+  background: var(--fond-2);
+  font-size: 0.98rem;
+}
+
+.brouillon[hidden] {
+  display: none;
+}
+
+/* ---------- Progression ---------- */
+.progression {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.progression__etapes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.progression__etapes button {
+  width: 100%;
+  padding: 0 0 0.75rem;
+  text-align: left;
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: clamp(1rem, 0.85rem + 0.7vw, 1.35rem);
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  opacity: 0.55;
+  transition: color 0.3s, opacity 0.3s;
+}
+
+.progression__etapes button:disabled {
+  cursor: default;
+}
+
+.progression__etapes button.est-faite {
+  opacity: 1;
+}
+
+.progression__etapes button.est-faite:not(:disabled):hover {
+  color: var(--accent);
+}
+
+.progression__etapes button[aria-current='step'] {
+  color: var(--texte);
+  opacity: 1;
+}
+
+/* Fine barre : sa longueur va jusqu'à l'étape affichée */
+.progression__barre {
+  height: 2px;
+  background: var(--ligne);
+}
+
+.progression__barre span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent-deco);
+  transform-origin: left;
+  transform: scaleX(0.25);
+  transition: transform 0.6s var(--ease);
+}
+
+/* ---------- Étapes ---------- */
+.etape-form[hidden] {
+  display: none;
+}
+
+.etape-form:not([hidden]) {
+  animation: etape-entree 0.5s var(--ease);
+}
+
+@keyframes etape-entree {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+.etape-form__titre {
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem);
+  text-transform: uppercase;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.etape-form__titre:focus {
+  outline: none;
+}
+
+/* ---------- Champs ---------- */
+.champ {
+  margin: 0 0 1.75rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.champ__libelle {
+  display: block;
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.champ__facultatif {
+  font-weight: 400;
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+}
+
+.champ__aide {
+  margin: -0.3rem 0 0.6rem;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+
+.champ__aide--apres {
+  margin: -1.25rem 0 1.75rem;
+}
+
+.champ__saisie {
+  position: relative;
+  max-width: 34rem;
+}
+
+.champ__input {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 0.95rem;
+  border: 1.5px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--fond);
+  font-size: 1.05rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+[data-theme='dark'] .champ__input {
+  background: var(--fond-2);
+}
+
+.champ__input::placeholder {
+  color: var(--texte-doux);
+  opacity: 0.7;
+}
+
+.champ__input:hover {
+  border-color: var(--texte-doux);
+}
+
+.champ__input:focus {
+  outline: none;
+  border-color: var(--texte);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 35%, transparent);
+}
+
+.champ__input[type='number'] {
+  max-width: 12rem;
+  padding-right: 2.75rem;
+  -moz-appearance: textfield;
+}
+
+.champ__input[type='number']::-webkit-inner-spin-button,
+.champ__input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.champ__unite {
+  position: absolute;
+  top: 50%;
+  left: calc(min(100%, 12rem) - 2.25rem);
+  translate: 0 -50%;
+  color: var(--texte-doux);
+  pointer-events: none;
+}
+
+textarea.champ__input {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.champ__input[aria-invalid='true'] {
+  border-color: var(--urgence);
+}
+
+.champ__erreur {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--urgence);
+}
+
+[data-theme='dark'] .champ__erreur {
+  color: var(--urgence-clair);
+}
+
+.champ__erreur::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.champ__erreur[hidden] {
+  display: none;
+}
+
+.ligne-champs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.25rem;
+}
+
+.ligne-champs--lieu {
+  grid-template-columns: 9rem minmax(0, 1fr);
+}
+
+@media (max-width: 640px) {
+  .ligne-champs {
+    grid-template-columns: 1fr;
+  }
+
+  .ligne-champs--lieu {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+}
+
+/* Groupes de choix : pastilles fines à contour */
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.choix__option {
+  position: relative;
+}
+
+.choix__option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choix__option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.05rem;
+  border: 1.5px solid var(--ligne);
+  border-radius: var(--rayon-pastille);
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.choix__option:hover span {
+  border-color: var(--texte);
+}
+
+.choix__option input:checked + span {
+  background: var(--btn-fond);
+  border-color: var(--btn-fond);
+  color: var(--btn-texte);
+}
+
+.choix__option input:focus-visible + span {
+  outline: 2px solid var(--accent-deco);
+  outline-offset: 3px;
+}
+
+.champ--choix[aria-invalid='true'] .choix__option span {
+  border-color: var(--urgence);
+}
+
+/* ---------- Étape 1 : types de travaux en grands mots ---------- */
+.types {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1.5rem;
+}
+
+.type {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.1rem 1rem;
+  padding: 0.9rem 1rem 0.9rem 0;
+  cursor: pointer;
+  color: var(--texte-doux);
+  transition: color 0.3s;
+}
+
+.type input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.type__nom {
+  font-family: var(--f-titre);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 2.8rem);
+  line-height: 1;
+  text-transform: uppercase;
+  background-image: linear-gradient(var(--accent-deco), var(--accent-deco));
+  background-repeat: no-repeat;
+  background-size: 0 3px;
+  background-position: 0 100%;
+  justify-self: start;
+  padding-bottom: 0.15rem;
+  transition: background-size 0.45s var(--ease), color 0.3s;
+}
+
+.type__desc {
+  grid-column: 1;
+  font-size: 0.95rem;
+}
+
+.type__coche {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.3rem;
+  border: 1.5px solid var(--ligne);
+  border-radius: 50%;
+  color: transparent;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.type:hover {
+  color: var(--texte);
+}
+
+.type:has(input:checked) {
+  color: var(--texte);
+}
+
+.type:has(input:checked) .type__nom {
+  font-style: italic;
+  background-size: 100% 3px;
+}
+
+.type:has(input:checked) .type__coche {
+  background: var(--btn-fond);
+  border-color: var(--btn-fond);
+  color: var(--btn-texte);
+}
+
+.type--urgence:has(input:checked) .type__nom {
+  color: var(--urgence);
+  background-image: linear-gradient(var(--urgence), var(--urgence));
+}
+
+[data-theme='dark'] .type--urgence:has(input:checked) .type__nom {
+  color: var(--urgence-clair);
+}
+
+.type:has(input:focus-visible) {
+  outline: 2px solid var(--accent-deco);
+  outline-offset: 2px;
+  border-radius: var(--rayon);
+}
+
+#grp-types[aria-invalid='true'] .type__coche {
+  border-color: var(--urgence);
+}
+
+@media (max-width: 560px) {
+  .types {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Notes */
+.note-urgence,
+.note-photos,
+.estimation-recue {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 38rem;
+  margin: 0 0 1.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--rayon);
+  background: var(--fond-2);
+  font-size: 0.98rem;
+}
+
+.note-urgence[hidden],
+.estimation-recue[hidden] {
+  display: none;
+}
+
+.note-urgence .icon {
+  color: var(--urgence);
+  margin-top: 0.15rem;
+}
+
+.note-photos .icon {
+  color: var(--accent-deco);
+  margin-top: 0.2rem;
+}
+
+.note-urgence .tel-lien {
+  font-weight: 600;
+}
+
+/* ---------- Étape 2 : blocs par type ---------- */
+.bloc-type {
+  margin-bottom: 2.5rem;
+}
+
+.bloc-type[hidden] {
+  display: none;
+}
+
+.bloc-type__titre {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.bloc-commun {
+  padding-top: 0.5rem;
+}
+
+/* ---------- Étape 3 : zone ---------- */
+.zone {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 34rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--rayon);
+  background: var(--fond-2);
+  font-weight: 600;
+}
+
+.zone[hidden] {
+  display: none;
+}
+
+.zone .icon {
+  margin-top: 0.2rem;
+  color: var(--accent-deco);
+}
+
+.zone--hors .icon {
+  color: var(--texte-doux);
+}
+
+.zone span {
+  font-weight: 400;
+}
+
+/* ---------- RGPD ---------- */
+.case {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  max-width: 40rem;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+  cursor: pointer;
+}
+
+.case input {
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--ardoise);
+  cursor: pointer;
+}
+
+[data-theme='dark'] .case input {
+  accent-color: var(--papier);
+}
+
+/* ---------- Récapitulatif ---------- */
+.recap__intro {
+  margin: -0.75rem 0 2rem;
+  color: var(--texte-doux);
+}
+
+.recap__bloc {
+  margin-bottom: 2rem;
+}
+
+.recap__entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.recap__titre {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.recap__liste {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) 1fr;
+  gap: 0.45rem 1.5rem;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border-radius: var(--rayon);
+  background: var(--fond-2);
+}
+
+.recap__liste + .recap__liste {
+  margin-top: 0.6rem;
+}
+
+.recap__liste dt {
+  color: var(--texte-doux);
+}
+
+.recap__liste dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .recap__liste {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .recap__liste dd {
+    margin-bottom: 0.6rem;
+  }
+}
+
+.erreur-envoi {
+  color: var(--urgence);
+  font-weight: 600;
+}
+
+/* ---------- Navigation ---------- */
+.devis-form__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.devis-form__nav [data-suivant],
+.devis-form__nav [data-envoyer] {
+  margin-left: auto;
+}
+
+.devis-form__nav [hidden] {
+  display: none;
+}
+
+.btn[aria-busy='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Sur mobile : Précédent / Suivant toujours à portée de pouce */
+@media (max-width: 760px) {
+  .devis-form__nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--gouttiere));
+    padding: 0.6rem var(--gouttiere) calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--header-fond);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 -1px 0 var(--ligne);
+  }
+
+  .devis-form__nav .btn {
+    flex: 1;
+    padding-inline: 1rem;
+  }
+}
+
+/* ---------- Confirmation ---------- */
+.confirmation[hidden] {
+  display: none;
+}
+
+.confirmation {
+  animation: etape-entree 0.6s var(--ease);
+}
+
+.confirmation__titre {
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 4.4rem);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.confirmation__titre:focus {
+  outline: none;
+}
+
+.confirmation p {
+  max-width: 34rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.1rem;
+  color: var(--texte-doux);
+}
+
+.confirmation__demo {
+  font-weight: 600;
+  font-size: 0.95rem !important;
+}
+
+.confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+}
