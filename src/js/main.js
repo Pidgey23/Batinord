@@ -33,6 +33,8 @@ boutonMenu?.addEventListener('click', () => {
   if (ouvert) return fermerMenu();
   boutonMenu.setAttribute('aria-expanded', 'true');
   boutonMenu.setAttribute('aria-label', 'Fermer le menu');
+  const basHeader = document.querySelector('[data-header]').getBoundingClientRect().bottom;
+  nav.style.setProperty('--bas-header', `${Math.max(0, Math.round(basHeader))}px`);
   nav.classList.add('est-ouvert');
   document.body.classList.add('menu-ouvert');
 });

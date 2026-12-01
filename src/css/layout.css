@@ -99,18 +99,31 @@
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  transition: background-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease);
+  transition: box-shadow 0.4s, transform 0.4s var(--ease);
 }
 
 .page-accueil .site-header {
   margin-bottom: calc(-1 * var(--header-h));
 }
 
-.site-header.est-defile {
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--header-fond);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.site-header.est-defile {
   box-shadow: 0 1px 0 var(--ligne);
+}
+
+.site-header.est-defile::before {
+  opacity: 1;
 }
 
 .site-header__inner {
@@ -339,7 +352,7 @@
 
   .nav {
     position: fixed;
-    inset: var(--header-h) 0 0;
+    inset: var(--bas-header, var(--header-h)) 0 0;
     z-index: 49;
     padding: 2rem var(--gouttiere) 7rem;
     background: var(--fond);
@@ -411,8 +424,9 @@
     overflow: hidden;
   }
 
-  body.menu-ouvert .site-header {
+  body.menu-ouvert .site-header::before {
     background: var(--fond);
+    opacity: 1;
   }
 }
 
