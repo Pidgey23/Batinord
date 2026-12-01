@@ -379,7 +379,6 @@
     font-family: var(--f-titre);
     font-size: clamp(2rem, 8vw, 2.8rem);
     font-weight: 700;
-    text-transform: uppercase;
     background-position: 0 calc(100% - 0.4rem);
   }
 
@@ -447,13 +446,11 @@
   font-weight: 700;
   font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
   line-height: 0.9;
-  text-transform: uppercase;
   margin-bottom: 1rem;
 }
 
 .site-footer__titre {
   font-size: 1.35rem;
-  text-transform: uppercase;
   margin-bottom: 1rem;
 }
 

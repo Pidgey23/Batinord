@@ -2,9 +2,7 @@
 // Validation par étape, brouillon dans localStorage, pré-remplissage depuis l'URL
 // (?type=…&surface=…), vérification de la zone avec communes.json, envoi asynchrone.
 
-// Laisser vide = mode démo (envoi simulé). Pour brancher Formspree :
-// const FORMSPREE = 'https://formspree.io/f/votre-id';
-const FORMSPREE = '';
+import { FORMSPREE, REGLES, envoyer, brouillonUtile } from './envoi.js';
 
 const CLE_BROUILLON = 'batinord-devis';
 const DUREE_BROUILLON = 30 * 24 * 3600 * 1000; // 30 jours
@@ -66,12 +64,6 @@ function majBlocs() {
 /* ==========================================================
    Validation
    ========================================================== */
-
-const REGLES = {
-  email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
-  tel: (v) => /^(\+|00)?[\d\s./-]+$/.test(v) && v.replace(/\D/g, '').length >= 9 && v.replace(/\D/g, '').length <= 13,
-  code_postal: (v) => /^\d{4}$/.test(v),
-};
 
 function afficherErreur(cible, message) {
   const nom = cible.id?.replace(/^grp-/, '') || cible.name;
@@ -392,8 +384,11 @@ let minuterie;
 function sauvegarder() {
   clearTimeout(minuterie);
   minuterie = setTimeout(() => {
+    const valeurs = lireValeurs();
     try {
-      localStorage.setItem(CLE_BROUILLON, JSON.stringify({ etape, etapeMax, valeurs: lireValeurs(), date: Date.now() }));
+      // Rien de saisi : pas de brouillon (sinon « demande en cours » s'afficherait à vide)
+      if (!brouillonUtile(valeurs)) localStorage.removeItem(CLE_BROUILLON);
+      else localStorage.setItem(CLE_BROUILLON, JSON.stringify({ etape, etapeMax, valeurs, date: Date.now() }));
     } catch {}
   }, 250);
 }
@@ -401,7 +396,7 @@ function sauvegarder() {
 function lireBrouillon() {
   try {
     const b = JSON.parse(localStorage.getItem(CLE_BROUILLON));
-    if (b && Date.now() - b.date < DUREE_BROUILLON) return b;
+    if (b && Date.now() - b.date < DUREE_BROUILLON && brouillonUtile(b.valeurs)) return b;
   } catch {}
   return null;
 }
@@ -511,12 +506,7 @@ form.addEventListener('submit', async (e) => {
   });
 
   try {
-    if (FORMSPREE) {
-      const rep = await fetch(FORMSPREE, { method: 'POST', body: donnees, headers: { Accept: 'application/json' } });
-      if (!rep.ok) throw new Error(`HTTP ${rep.status}`);
-    } else {
-      await new Promise((r) => setTimeout(r, 900)); // envoi simulé (mode démo)
-    }
+    await envoyer(donnees);
     confirmer();
   } catch {
     erreurEnvoi.textContent = `L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou appelez-nous au ${document.querySelector('.devis__tel .tel-lien')?.textContent ?? ''}.`;
@@ -536,6 +526,7 @@ function confirmer() {
   form.hidden = true;
   noteBrouillon.hidden = true;
   document.querySelector('[data-progression]').hidden = true;
+  document.querySelector('[data-modes]')?.setAttribute('hidden', '');
   confirmation.hidden = false;
   zoneForm.scrollIntoView({ behavior: reduitMouvement ? 'auto' : 'smooth', block: 'start' });
   confirmation.querySelector('h2').focus({ preventScroll: true });

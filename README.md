@@ -16,13 +16,17 @@ surtout sur mobile, où le client appelle souvent depuis son jardin, la tête le
 
 ## Fonctionnalités
 
-- **Hero « plans de chantier »** : quatre photos en coupes franches, synchronisées avec le mot du titre qui roule
-  (« Votre *toit* / *façade* / *gouttière* / *grenier* entre de bonnes mains »). Segments cliquables, pause hors écran.
+- **Hero orienté conversion** : une seule photo (légère parallaxe), le métier et la ville dans le titre, un appel principal,
+  la porte « urgence » et les preuves (note, assurance, délai, zone) dès le premier écran.
+- **Derniers chantiers** : grande liste éditoriale, la photo change au survol ou au focus ; prix « dès … » sur chaque métier
+  (calculés depuis `tarifs.json`) et un avis adapté au métier à côté de chaque appel à l'action.
 - **Services en bandes** : la bande qui passe au centre de l'écran s'ouvre et dévoile sa photo, sans rangée de cartes identiques.
-- **Devis en 4 étapes** : travaux, projet, adresse du chantier, coordonnées, puis récapitulatif modifiable.
+- **Deux façons de demander un devis** : un rappel express en 3 champs (nom, téléphone, travaux) par défaut,
+  ou la demande détaillée, ouverte d'office quand on arrive d'une page service, de l'estimateur ou avec un brouillon en cours.
+- **Devis détaillé en 4 étapes** : travaux, projet, adresse du chantier, coordonnées, puis récapitulatif modifiable.
   Validation à chaque étape, **brouillon sauvegardé** (`localStorage`), vérification de la commune dans la zone d'intervention,
   pré-remplissage depuis l'URL (depuis l'estimateur ou une page service).
-  → *Mode démo par défaut ; il suffit de renseigner l'identifiant Formspree dans `src/js/devis.js` pour recevoir les demandes.*
+  → *Mode démo par défaut ; il suffit de renseigner l'identifiant Formspree dans `src/js/envoi.js` pour recevoir les demandes.*
 - **Estimateur « votre budget en 30 secondes »** : une phrase à compléter (type de toiture, surface, matériau)
   qui calcule une fourchette à partir de `public/data/tarifs.json`. Chargé seulement quand on s'en approche.
 - **Réalisations filtrables** par type de travaux et par commune, filtres synchronisés avec l'URL,

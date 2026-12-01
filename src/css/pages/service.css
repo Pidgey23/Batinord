@@ -55,7 +55,6 @@
   grid-area: titre;
   font-size: clamp(3rem, 1.6rem + 5.4vw, 7rem);
   line-height: 0.9;
-  text-transform: uppercase;
 }
 
 .service-hero__intro {
@@ -75,6 +74,30 @@
   align-items: center;
   gap: 1rem 1.75rem;
   margin-top: 1.75rem;
+}
+
+/* Prix d'appel et preuves sous les boutons */
+.service-hero__preuves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+}
+
+.service-hero__preuves li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.service-hero__preuves .icon {
+  color: var(--accent-deco);
+}
+
+.service-hero__preuves strong {
+  color: var(--texte);
 }
 
 /* La photo se fond dans le fond en haut et en bas */
@@ -169,7 +192,6 @@
   font-weight: 700;
   font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .prestation__texte {
@@ -244,6 +266,10 @@
   color: var(--texte-doux);
 }
 
+.signes__cta {
+  margin-top: 1rem;
+}
+
 .gestes {
   display: grid;
   gap: 1.75rem;
@@ -251,7 +277,6 @@
 
 .geste__nom {
   font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
-  text-transform: uppercase;
   margin-bottom: 0.35rem;
 }
 
@@ -318,7 +343,6 @@
   font-weight: 700;
   font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.2rem);
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .materiau__points {
@@ -422,7 +446,6 @@
 .chantier__titre {
   margin-top: 0.9rem;
   font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.9rem);
-  text-transform: uppercase;
   transition: color 0.25s;
 }
 
@@ -484,7 +507,6 @@
   font-weight: 600;
   font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.7rem);
   line-height: 1.15;
-  text-transform: uppercase;
   cursor: pointer;
   list-style: none;
   transition: color 0.25s;
@@ -565,7 +587,6 @@
   font-family: var(--f-titre);
   font-weight: 700;
   font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem);
-  text-transform: uppercase;
   text-decoration: none;
   transition: color 0.25s;
 }

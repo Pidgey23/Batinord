@@ -1,10 +1,23 @@
 <section class="cta-final" aria-labelledby="cta-titre">
   <div class="cta-final__inner">
-    <h2 class="titre-section cta-final__titre" id="cta-titre">Un toit qui fuit, une façade fatiguée&nbsp;? <em>Parlons-en.</em></h2>
-    <p class="cta-final__texte">Julie vous rappelle sous 48&nbsp;h pour convenir d'une visite. Le métré et le devis sont gratuits, sans engagement.</p>
-    <div class="cta-final__actions">
-      <a class="btn" href="{{@root.base}}devis.html{{#if type}}?type={{type}}{{/if}}">Demander un devis gratuit <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
-      <p class="cta-final__tel">ou appelez le <a class="tel-lien" href="tel:{{@root.site.telephoneLien}}" data-tel>{{@root.site.telephone}}</a></p>
+    <div class="cta-final__texte-bloc">
+      <h2 class="titre-section cta-final__titre" id="cta-titre">Un toit qui fuit, une façade fatiguée&nbsp;? <em>Parlons-en.</em></h2>
+      <p class="cta-final__texte">Julie vous rappelle sous 48&nbsp;h pour convenir d'une visite. Le métré et le devis sont gratuits, sans engagement.</p>
+      <div class="cta-final__actions">
+        <a class="btn" href="{{@root.base}}devis.html{{#if type}}?type={{type}}{{/if}}">Recevoir mon devis gratuit <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+        <p class="cta-final__tel">ou appelez le <a class="tel-lien" href="tel:{{@root.site.telephoneLien}}" data-tel>{{@root.site.telephone}}</a></p>
+      </div>
     </div>
+
+    <!-- Un avis proche du métier de la page, juste à côté du bouton -->
+    {{#with (avisPour type)}}
+    <figure class="avis-court cta-final__avis">
+      <blockquote><p>{{texte}}</p></blockquote>
+      <figcaption>
+        <span class="avis-court__etoiles" aria-hidden="true">★★★★★</span>
+        {{auteur}} · <strong>{{@root.site.note}}/5</strong> sur {{@root.site.nbAvis}} avis <span class="avis-court__demo">(avis fictifs)</span>
+      </figcaption>
+    </figure>
+    {{/with}}
   </div>
 </section>

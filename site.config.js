@@ -7,6 +7,20 @@ import { services } from './services.data.js';
 const lireJson = (chemin) => JSON.parse(readFileSync(new URL(chemin, import.meta.url), 'utf8'));
 const donneesCommunes = lireJson('./public/data/communes.json');
 const photos = lireJson('./scripts/photos.json');
+const tarifs = lireJson('./public/data/tarifs.json');
+const realisations = lireJson('./public/data/realisations.json');
+
+// Prix d'appel « dès … » de chaque métier : le moins cher de ses matériaux (TVAC, indicatif)
+const prixDes = Object.fromEntries(
+  Object.entries(tarifs).map(([type, t]) => [type, `dès ${Math.min(...Object.values(t.materiaux).map((m) => m.min))} €/${t.unite}`]),
+);
+
+// Derniers chantiers de l'accueil : les plus récents, un seul par type de travaux
+const nomsTypes = { toiture: 'Toiture', 'toiture-plate': 'Toiture plate', zinguerie: 'Zinguerie', isolation: 'Isolation', facade: 'Façade' };
+const chantiersRecents = [...realisations]
+  .sort((a, b) => b.annee - a.annee)
+  .filter((r, i, t) => t.findIndex((x) => x.type === r.type) === i)
+  .map((r) => ({ ...r, nomType: nomsTypes[r.type] }));
 
 export const site = {
   nom: "Bâti'Nord",
@@ -20,6 +34,18 @@ export const site = {
   bce: '0000.000.000',
   horaires: 'Lun. à ven. 7 h 30 – 17 h 30',
   annee: new Date().getFullYear(),
+  note: '4,9',
+  nbAvis: 87,
+  prixDes,
+  // Un avis court posé à côté de chaque appel à l'action, choisi selon le métier de la page
+  avisCourts: {
+    defaut: { texte: 'Le devis était le plus détaillé des trois que nous avions demandés. Et la facture finale correspondait au centime près.', auteur: 'Olivier et Sarah V., Ath' },
+    toiture: { texte: 'Chantier propre, équipe ponctuelle, et Julie nous a aidés à monter le dossier de primes.', auteur: 'Jean-Marc L., Péruwelz' },
+    'toiture-plate': { texte: 'Plus une goutte dans l’annexe depuis deux hivers. Pose rapide, finitions nettes.', auteur: 'Karim E., Mouscron' },
+    zinguerie: { texte: 'Tout a été remplacé en zinc en deux jours, sans une trace dans le jardin.', auteur: 'Nadia B., Antoing' },
+    facade: { texte: 'La façade a retrouvé sa couleur d’origine. Les voisins nous ont demandé votre numéro.', auteur: 'Christine M., Tournai' },
+    urgence: { texte: 'Une fuite un dimanche soir, une bâche posée le lundi matin et le toit refait trois semaines plus tard.', auteur: 'Martine D., Mouscron' },
+  },
   services: [
     { slug: 'toiture', nom: 'Toitures tuiles & ardoises' },
     { slug: 'toiture-plate', nom: 'Toitures plates' },
@@ -37,6 +63,7 @@ export const pages = {
     description: "Bâti'Nord, couvreur à Tournai depuis 2008 : toitures en tuiles et ardoises, toitures plates, zinguerie, isolation et façades. Devis gratuit sous 48 h, à 40 km autour de Tournai.",
     actif: 'accueil',
     accueil: true,
+    chantiers: chantiersRecents,
   },
   '/devis.html': {
     titre: "Devis gratuit toiture et façade à Tournai | Bâti'Nord",

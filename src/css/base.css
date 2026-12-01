@@ -154,7 +154,7 @@ h3,
 h4 {
   font-family: var(--f-titre);
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
@@ -177,7 +177,6 @@ h3 em,
 
 .titre-section {
   font-size: clamp(2.6rem, 1.6rem + 4.5vw, 5.5rem);
-  text-transform: uppercase;
 }
 
 /* ---------- Accessibilité ---------- */

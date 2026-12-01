@@ -22,10 +22,20 @@
         <a class="lien-fleche" href="{{@root.base}}devis.html?type=urgence">Ou décrivez le problème en ligne <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
         {{else}}
         <div class="service-hero__actions">
-          <a class="btn" href="{{@root.base}}devis.html?type={{slug}}">Demander un devis <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+          <a class="btn" href="{{@root.base}}devis.html?type={{slug}}">Recevoir mon devis gratuit <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
           <a class="lien-fleche" href="{{@root.base}}realisations.html?type={{slug}}">Voir nos chantiers <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
         </div>
         {{/if}}
+        <!-- Prix d'appel et preuves, juste sous les boutons -->
+        <ul class="service-hero__preuves" aria-label="En bref">
+          {{#if urgence}}
+          <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-clock" /></svg>Bâchage et mise hors d'eau sous 24 à 48&nbsp;h</li>
+          {{else}}
+          <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-check" /></svg><span><strong>{{lookup @root.site.prixDes slug}}</strong> TVAC, prix indicatif</span></li>
+          {{/if}}
+          <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-star" /></svg><span><strong>{{@root.site.note}}/5</strong> sur {{@root.site.nbAvis}} avis</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-shield-check" /></svg>Assurance RC décennale</li>
+        </ul>
       </div>
     </div>
     <div class="service-hero__photo" data-parallaxe>
@@ -77,10 +87,24 @@
           {{/each}}
         </ul>
         <p class="signes__conseil" data-apparition>Un doute&nbsp;? Nous venons voir gratuitement et vous montrons les photos de ce que nous avons constaté.</p>
+        <a class="lien-fleche signes__cta" href="{{@root.base}}devis.html?type={{slug}}" data-apparition>Demander une visite gratuite <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
         {{/if}}
       </div>
     </div>
   </section>
+
+  {{#unless urgence}}
+  <!-- ================= RÉALISATIONS (depuis realisations.json) ================= -->
+  <section class="section realisations-section" aria-labelledby="realisations-titre">
+    <div class="conteneur">
+      <div class="realisations-section__tete">
+        <h2 class="titre-section" id="realisations-titre" data-apparition>Quelques chantiers <em>récents.</em></h2>
+        <a class="lien-fleche" href="{{@root.base}}realisations.html?type={{slug}}">Tous nos chantiers <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
+      </div>
+      <div class="chantiers-mini" data-realisations="{{slug}}" data-max="3"></div>
+    </div>
+  </section>
+  {{/unless}}
 
   {{#if materiaux}}
   <!-- ================= MATÉRIAUX ================= -->
@@ -102,19 +126,6 @@
     </div>
   </section>
   {{/if}}
-
-  {{#unless urgence}}
-  <!-- ================= RÉALISATIONS (depuis realisations.json) ================= -->
-  <section class="section realisations-section" aria-labelledby="realisations-titre">
-    <div class="conteneur">
-      <div class="realisations-section__tete">
-        <h2 class="titre-section" id="realisations-titre" data-apparition>Quelques chantiers <em>récents.</em></h2>
-        <a class="lien-fleche" href="{{@root.base}}realisations.html?type={{slug}}">Tous nos chantiers <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
-      </div>
-      <div class="chantiers-mini" data-realisations="{{slug}}" data-max="3"></div>
-    </div>
-  </section>
-  {{/unless}}
 
   <!-- ================= FAQ ================= -->
   <section class="section faq-section" aria-labelledby="faq-titre">

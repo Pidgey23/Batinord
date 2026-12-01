@@ -1,73 +1,29 @@
-// Page d'accueil : hero « plans de chantier », bandes des services, phrase des chiffres,
-// étapes, avis, et chargement à la demande du slider et de l'estimateur.
+// Page d'accueil : parallaxe du hero, bandes des services, phrase des chiffres,
+// derniers chantiers, étapes, avis, et chargement à la demande du slider et de l'estimateur.
 
 import { initAvantApres } from './before-after.js';
 import { animerCompteurs } from './counters.js';
 
 const reduitMouvement = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tactile = document.documentElement.classList.contains('tactile');
 
-/* ---------- Hero « plans de chantier » ----------
-   Quatre plans en coupes franches (~2,8 s chacun) ; le mot du titre roule
-   en même temps (toit → façade → gouttière → grenier). Les segments du haut
-   suivent exactement le plan affiché et permettent d'y sauter.
-   Pause quand le hero n'est pas visible ; plan fixe si l'animation est réduite. */
+/* ---------- Hero : légère parallaxe de la photo ----------
+   La photo descend moins vite que la page. Le décalage est plafonné à la hauteur du hero :
+   ainsi, même après un saut de défilement (retour en haut), la photo est toujours à sa place. */
 const hero = document.querySelector('[data-hero]');
+const heroPhoto = hero?.querySelector('[data-hero-photo] img');
 
-if (hero) {
-  const plans = [...hero.querySelectorAll('.hero__plan')];
-  const segments = [...hero.querySelectorAll('[data-hero-segment]')];
-  const mots = hero.querySelector('[data-hero-mots]');
-  const DUREE = 2800;
-  let plan = 0;
-  let debut = performance.now();
-  let visible = true;
-  let tempsPause = 0;
-
-  const placerMot = (n, anime = true) => {
-    mots.style.transition = anime ? '' : 'none';
-    mots.style.transform = `translateY(${-n * 0.95}em)`;
+if (heroPhoto && !reduitMouvement) {
+  let dernier = -1;
+  const majParallaxe = () => {
+    const decalage = Math.round(Math.min(scrollY, hero.offsetHeight) * 0.28);
+    if (decalage === dernier) return;
+    dernier = decalage;
+    heroPhoto.style.setProperty('--parallaxe', `${decalage}px`);
   };
-
-  const montrer = (n) => {
-    const suivant = (n + plans.length) % plans.length;
-    plans[plan].classList.remove('est-actif');
-    plans[suivant].classList.add('est-actif');
-    // Du dernier plan au premier : le mot roule vers le « toit » placé en fin de liste, puis revient sans animation
-    if (suivant === 0 && plan === plans.length - 1) {
-      placerMot(plans.length);
-      setTimeout(() => placerMot(0, false), 600);
-    } else {
-      placerMot(suivant);
-    }
-    plan = suivant;
-    debut = performance.now();
-  };
-
-  segments.forEach((s, i) => s.addEventListener('click', () => montrer(i)));
-
-  if (reduitMouvement) {
-    segments.forEach((s, i) => s.firstElementChild.style.setProperty('--rempli', i === 0 ? 1 : 0));
-  } else {
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !visible) debut += performance.now() - tempsPause;
-      if (!e.isIntersecting) tempsPause = performance.now();
-      visible = e.isIntersecting;
-    }).observe(hero);
-
-    const boucle = (t) => {
-      if (visible && !document.hidden) {
-        const p = (t - debut) / DUREE;
-        if (p >= 1) montrer(plan + 1);
-        segments.forEach((s, i) => {
-          s.firstElementChild.style.setProperty('--rempli', i < plan ? 1 : i === plan ? Math.min(1, p) : 0);
-        });
-      }
-      requestAnimationFrame(boucle);
-    };
-    requestAnimationFrame(boucle);
-  }
+  addEventListener('scroll', () => requestAnimationFrame(majParallaxe), { passive: true });
+  majParallaxe();
 }
+
 /* ---------- Services : la bande qui passe au centre de l'écran s'ouvre ---------- */
 const listeBandes = document.querySelector('[data-bandes]');
 const bandes = listeBandes ? [...listeBandes.querySelectorAll('.bande')] : [];
@@ -140,6 +96,22 @@ if (phrase) {
     addEventListener('scroll', () => requestAnimationFrame(majPhrase), { passive: true });
     majPhrase();
   }
+}
+
+/* ---------- Derniers chantiers : la photo suit la ligne survolée ou focalisée ---------- */
+const recents = document.querySelector('[data-recents]');
+
+if (recents) {
+  const lignes = [...recents.querySelectorAll('[data-recent]')];
+  const vues = [...recents.querySelectorAll('.recents__vue')];
+  const activer = (i) => {
+    lignes.forEach((l, j) => l.classList.toggle('est-actif', j === i));
+    vues.forEach((v, j) => v.classList.toggle('est-actif', j === i));
+  };
+  lignes.forEach((l, i) => {
+    l.addEventListener('mouseenter', () => activer(i));
+    l.addEventListener('focus', () => activer(i));
+  });
 }
 
 /* ---------- Étapes : s'allument quand elles passent le milieu de l'écran ---------- */

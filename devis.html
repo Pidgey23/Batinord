@@ -15,18 +15,53 @@
       <!-- Colonne de gauche : promesse et réassurance -->
       <aside class="devis__aside" aria-labelledby="devis-titre">
         <h1 class="devis__titre" id="devis-titre">Votre devis, <em>gratuit et sans engagement.</em></h1>
-        <p class="devis__intro">Deux minutes pour nous décrire votre projet. Julie vous rappelle sous 48&nbsp;h pour fixer une visite&nbsp;: le métré et le devis détaillé sont offerts.</p>
+        <p class="devis__intro">Laissez simplement votre numéro, ou décrivez votre projet en deux minutes. Julie vous rappelle sous 48&nbsp;h pour fixer une visite&nbsp;: le métré et le devis détaillé sont offerts.</p>
         <ul class="devis__garanties" role="list">
+          <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-star" /></svg> {{site.note}}/5 sur {{site.nbAvis}} avis</li>
           <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-clock" /></svg> Réponse sous 48&nbsp;h ouvrables</li>
           <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-shield-check" /></svg> Assurance RC décennale</li>
           <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-map-pin" /></svg> 40&nbsp;km autour de Tournai</li>
         </ul>
+
+        <!-- La preuve là où l'on hésite : un avis juste à côté du formulaire -->
+        {{#with (avisPour)}}
+        <figure class="avis-court devis__avis">
+          <blockquote><p>{{texte}}</p></blockquote>
+          <figcaption>{{auteur}} <span class="avis-court__demo">(avis fictif)</span></figcaption>
+        </figure>
+        {{/with}}
+
         <p class="devis__tel">Vous préférez parler à quelqu'un&nbsp;?<br />
           <a class="tel-lien" href="tel:{{site.telephoneLien}}" data-tel>{{site.telephone}}</a>, {{site.horaires}}.</p>
       </aside>
 
-      <!-- Formulaire multi-étapes -->
       <div class="devis__form-zone">
+        <!-- Deux façons de demander : un rappel en 3 champs, ou la demande détaillée -->
+        <div class="modes" role="group" aria-label="Type de demande" data-modes>
+          <button class="modes__choix" type="button" aria-pressed="true" aria-controls="panneau-express" data-mode="express">
+            <span class="modes__nom">Être rappelé</span>
+            <span class="modes__duree">3 champs, 30 secondes</span>
+          </button>
+          <button class="modes__choix" type="button" aria-pressed="false" aria-controls="panneau-detail" data-mode="detail">
+            <span class="modes__nom">Décrire mon projet</span>
+            <span class="modes__duree">4 étapes, 2 minutes</span>
+          </button>
+        </div>
+
+        <!-- ================= RAPPEL EXPRESS ================= -->
+        <form class="rappel" id="panneau-express" novalidate data-rappel data-panneau="express">
+          <h2 class="etape-form__titre" tabindex="-1">On vous <em>rappelle.</em></h2>
+          <p class="rappel__intro">Votre nom, votre numéro et le type de travaux&nbsp;: Julie vous rappelle sous 48&nbsp;h ouvrables pour en parler et fixer la visite.</p>
+          {{> champ nom="rappel_nom" libelle="Nom" autocomplete="name" requis=true erreur="Indiquez votre nom."}}
+          {{> champ nom="rappel_telephone" type="tel" libelle="Téléphone" autocomplete="tel" inputmode="tel" requis=true placeholder="0470 12 34 56" erreur="Indiquez un numéro de téléphone valide (ex. 0470 12 34 56)."}}
+          {{> choix nom="rappel_besoin" legende="C'est pour" requis=true erreur="Choisissez le type de travaux, même approximatif." options="toiture:Une toiture en pente|toiture-plate:Un toit plat|zinguerie:Des gouttières|isolation:De l'isolation|facade:Une façade|urgence:Une urgence"}}
+          <p class="rappel__mention">En envoyant ce formulaire, vous acceptez que Bâti'Nord vous rappelle au sujet de votre demande. Vos coordonnées ne sont ni revendues ni utilisées à d'autres fins (<a href="{{base}}mentions.html">mentions légales</a>).</p>
+          <p class="erreur-envoi" data-rappel-erreur role="alert" hidden></p>
+          <button class="btn rappel__envoyer" type="submit">Être rappelé sous 48&nbsp;h <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></button>
+        </form>
+
+        <!-- ================= DEMANDE DÉTAILLÉE (4 étapes) ================= -->
+        <div class="panneau" id="panneau-detail" data-panneau="detail" hidden>
         <div class="brouillon" data-brouillon hidden>
           <p>Nous avons retrouvé votre demande en cours.</p>
           <button class="lien-fleche" type="button" data-recommencer>Recommencer à zéro</button>
@@ -206,8 +241,9 @@
             </button>
           </div>
         </form>
+        </div>
 
-        <!-- Confirmation -->
+        <!-- Confirmation (commune aux deux demandes) -->
         <section class="confirmation" data-confirmation hidden aria-labelledby="confirmation-titre">
           <h2 class="confirmation__titre" id="confirmation-titre" tabindex="-1">Merci<span data-confirmation-nom></span>, <em>c'est bien reçu.</em></h2>
           <p>Julie vous rappelle sous 48&nbsp;h ouvrables pour convenir d'une visite.</p>
@@ -224,6 +260,8 @@
     {{> footer}}
 
     <script type="module" src="/src/js/main.js"></script>
+    <!-- rappel.js d'abord : il lit l'URL avant que devis.js ne la nettoie -->
+    <script type="module" src="/src/js/rappel.js"></script>
     <script type="module" src="/src/js/devis.js"></script>
   </body>
 </html>

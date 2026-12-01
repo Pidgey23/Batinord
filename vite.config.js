@@ -22,6 +22,10 @@ export default defineConfig({
       },
       helpers: {
         egal: (a, b) => a === b,
+        // Classe CSS + modificateur si la condition est vraie : (classeSi "a" @first "est-actif")
+        classeSi: (base, cond, extra) => (cond === true ? `${base} ${extra}` : base),
+        // Avis court à afficher près d'un appel à l'action, selon le métier de la page
+        avisPour: (type) => site.avisCourts[typeof type === 'string' ? type : ''] ?? site.avisCourts.defaut,
         // Nombre d'années depuis une date (ex. années d'expérience)
         anneesDepuis: (annee) => new Date().getFullYear() - annee,
         // "val:Libellé|val2:Libellé 2" → [{ v, l }] pour les groupes de choix

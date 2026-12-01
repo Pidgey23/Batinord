@@ -14,7 +14,6 @@
 .page-tete__titre {
   font-size: clamp(3rem, 1.6rem + 5.4vw, 7rem);
   line-height: 0.9;
-  text-transform: uppercase;
 }
 
 .page-tete__intro {
@@ -148,7 +147,6 @@
   font-family: var(--f-titre);
   font-weight: 600;
   font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.8rem);
-  text-transform: uppercase;
   color: var(--texte-doux);
   white-space: nowrap;
 }
@@ -207,7 +205,6 @@
 
 .raison__titre {
   font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);
-  text-transform: uppercase;
 }
 
 .raison p {
@@ -426,7 +423,6 @@ html:not(.js) .construction__couche rect {
 
 .membre__nom {
   font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem);
-  text-transform: uppercase;
 }
 
 .membre__role {
@@ -441,7 +437,6 @@ html:not(.js) .construction__couche rect {
   font-weight: 600;
   font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2rem);
   line-height: 1.25;
-  text-transform: uppercase;
   color: var(--texte-doux);
 }
 
@@ -481,7 +476,6 @@ html:not(.js) .construction__couche rect {
   font-weight: 700;
   font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem);
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .garantie__valeur {
@@ -541,7 +535,6 @@ html:not(.js) .construction__couche rect {
 
 .engagement__titre {
   font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.8rem);
-  text-transform: uppercase;
 }
 
 .engagement p {
@@ -742,7 +735,6 @@ a.coordonnee__valeur:hover {
 .mentions h2 {
   margin: 3rem 0 1rem;
   font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem);
-  text-transform: uppercase;
 }
 
 .mentions p,
@@ -794,7 +786,6 @@ a.coordonnee__valeur:hover {
 .page-404__titre {
   font-size: clamp(3rem, 1.6rem + 5.4vw, 7rem);
   line-height: 0.9;
-  text-transform: uppercase;
   max-width: 14ch;
 }
 

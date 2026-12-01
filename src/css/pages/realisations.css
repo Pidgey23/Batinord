@@ -14,7 +14,6 @@
 .real-hero__titre {
   font-size: clamp(3rem, 1.6rem + 5.4vw, 7rem);
   line-height: 0.9;
-  text-transform: uppercase;
 }
 
 .real-hero__intro {
@@ -46,7 +45,6 @@
   font-weight: 700;
   font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.8rem);
   line-height: 1;
-  text-transform: uppercase;
   color: var(--texte-doux);
   opacity: 0.7;
   background-image: linear-gradient(var(--accent-deco), var(--accent-deco));
@@ -106,7 +104,6 @@
   font-family: var(--f-titre);
   font-weight: 600;
   font-size: 1.3rem;
-  text-transform: uppercase;
   color: var(--texte-doux);
 }
 
@@ -185,7 +182,6 @@
   font-weight: 700;
   font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.7rem);
   line-height: 1.05;
-  text-transform: uppercase;
   transition: color 0.25s;
 }
 
@@ -323,7 +319,6 @@ body.fiche-ouverte {
 
 .fiche__titre {
   font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
-  text-transform: uppercase;
 }
 
 .fiche__infos {
@@ -343,7 +338,6 @@ body.fiche-ouverte {
   font-family: var(--f-titre);
   font-weight: 600;
   font-size: 1.35rem;
-  text-transform: uppercase;
 }
 
 .fiche__description {
