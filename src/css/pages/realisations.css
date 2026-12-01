@@ -1,8 +1,3 @@
-/* ==========================================================
-   RÉALISATIONS : filtres, grille irrégulière, fiche de détail
-   ========================================================== */
-
-/* ---------- En-tête ---------- */
 .real-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
@@ -28,7 +23,6 @@
   }
 }
 
-/* ---------- Filtres : grands mots, l'actif en italique souligné ---------- */
 .filtres {
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
@@ -107,7 +101,6 @@
   color: var(--texte-doux);
 }
 
-/* ---------- Grille irrégulière ---------- */
 .galerie-section {
   padding-block: clamp(2rem, 4vw, 3rem) 0;
 }
@@ -248,7 +241,6 @@
   color: var(--texte-doux);
 }
 
-/* ---------- Fiche de détail (<dialog>) ---------- */
 .fiche {
   width: min(100% - 2rem, 1200px);
   max-width: none;
@@ -296,7 +288,6 @@ body.fiche-ouverte {
   border-radius: 0;
 }
 
-/* Étiquettes en bas : le haut est réservé au bouton Fermer */
 .fiche .avant-apres__etiquette {
   top: auto;
   bottom: 1rem;

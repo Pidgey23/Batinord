@@ -10,7 +10,6 @@ export default defineConfig({
   plugins: [
     handlebars({
       partialDirectory: resolve(import.meta.dirname, 'partials'),
-      // Contexte disponible dans chaque page et chaque partial
       context(pagePath) {
         const page = pages[pagePath] ?? {};
         return {
@@ -22,20 +21,15 @@ export default defineConfig({
       },
       helpers: {
         egal: (a, b) => a === b,
-        // Classe CSS + modificateur si la condition est vraie : (classeSi "a" @first "est-actif")
         classeSi: (base, cond, extra) => (cond === true ? `${base} ${extra}` : base),
-        // Avis court à afficher près d'un appel à l'action, selon le métier de la page
         avisPour: (type) => site.avisCourts[typeof type === 'string' ? type : ''] ?? site.avisCourts.defaut,
-        // Nombre d'années depuis une date (ex. années d'expérience)
         anneesDepuis: (annee) => new Date().getFullYear() - annee,
-        // "val:Libellé|val2:Libellé 2" → [{ v, l }] pour les groupes de choix
         options: (texte) => texte.split('|').map((o) => {
           const [v, ...l] = o.split(':');
           return { v, l: l.join(':') };
         }),
       },
     }),
-    // sitemap.xml généré au build depuis la liste des pages (hors 404 et mentions)
     {
       name: 'sitemap',
       apply: 'build',
@@ -57,9 +51,7 @@ export default defineConfig({
     },
   ],
   build: {
-    // (le sitemap est généré par le plugin ci-dessous)
     rollupOptions: {
-      // Chaque page HTML doit être déclarée ici, sinon elle n'est pas construite
       input: Object.fromEntries(
         Object.keys(pages).map((p) => [p.slice(1, -5).replace('/', '-'), resolve(import.meta.dirname, p.slice(1))]),
       ),

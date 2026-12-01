@@ -1,8 +1,3 @@
-/* ==========================================================
-   ACCUEIL
-   ========================================================== */
-
-/* ---------- Hero : une photo fixe, le métier et la ville, les preuves ---------- */
 .hero {
   position: relative;
   height: max(640px, 100svh);
@@ -27,7 +22,6 @@
   animation: hero-entree 2.2s var(--ease) both;
 }
 
-/* Parallaxe : la photo descend un peu moins vite que la page (variable posée en JS) */
 .hero__photo img {
   transform: translate3d(0, var(--parallaxe, 0px), 0) scale(1.1);
 }
@@ -37,7 +31,6 @@
   to { opacity: 1; transform: none; }
 }
 
-/* Dégradé pour la lisibilité du header, du titre et des preuves */
 .hero::after {
   content: '';
   position: absolute;
@@ -91,14 +84,12 @@
   margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
-/* Bouton clair sur la photo (le hero est toujours sombre) */
 .hero__btn {
   background: var(--papier);
   color: var(--encre);
   border-color: var(--papier);
 }
 
-/* Porte « urgence » : un lien, pas un second gros bouton */
 .hero__urgence {
   display: inline-flex;
   align-items: center;
@@ -120,7 +111,6 @@
   background-size: calc(100% - 1.1rem) 2px;
 }
 
-/* Preuves : visibles dès le premier écran, à côté des boutons */
 .hero__preuves {
   display: grid;
   gap: 0.55rem;
@@ -142,7 +132,6 @@
   color: var(--papier);
 }
 
-/* Header posé sur le hero : texte clair tant qu'on n'a pas défilé */
 .page-accueil .site-header:not(.est-defile) {
   color: var(--papier);
 }
@@ -158,7 +147,6 @@
 }
 
 @media (max-width: 1080px) {
-  /* Menu mobile ouvert : le header reprend ses couleurs normales */
   body.menu-ouvert.page-accueil .site-header {
     color: var(--texte);
   }
@@ -176,7 +164,6 @@
   }
 }
 
-/* Mobile : le hero s'arrête au-dessus de la barre Appeler / Devis */
 @media (max-width: 760px) {
   .hero {
     height: max(600px, calc(100svh - 4.4rem - env(safe-area-inset-bottom)));
@@ -202,7 +189,6 @@
   }
 }
 
-/* ---------- Services : six bandes, celle du centre de l'écran s'ouvre ---------- */
 .services__titre {
   max-width: 16ch;
   margin-bottom: clamp(2rem, 4vw, 3rem);
@@ -244,7 +230,6 @@
   transition: opacity 0.8s, transform 1.4s var(--ease);
 }
 
-/* Dégradé pour la lisibilité du texte */
 .bande::after {
   content: '';
   position: absolute;
@@ -270,7 +255,6 @@
   line-height: 1;
 }
 
-/* Prix d'appel, toujours visible même quand la bande est fermée */
 .bande__prix {
   grid-column: 2;
   grid-row: 1;
@@ -343,7 +327,6 @@
   }
 }
 
-/* Petit écran : le prix passe sous le nom */
 @media (max-width: 560px) {
   .bande {
     grid-template-columns: 1fr auto;
@@ -369,7 +352,6 @@
   }
 }
 
-/* Sans JavaScript : toutes les bandes restent ouvertes et lisibles */
 html:not(.js) .bande {
   height: auto;
   min-height: 14rem;
@@ -383,7 +365,6 @@ html:not(.js) .bande .bande__fleche {
   transform: none;
 }
 
-/* ---------- Chiffres : la phrase s'allume au défilement ---------- */
 .chiffres__phrase {
   font-family: var(--f-titre);
   font-weight: 600;
@@ -414,7 +395,6 @@ html:not(.js) .bande .bande__fleche {
   color: var(--accent);
 }
 
-/* ---------- Chantier phare (avant / après) ---------- */
 .chantier-phare__titre {
   max-width: 16ch;
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
@@ -450,7 +430,6 @@ html:not(.js) .bande .bande__fleche {
   }
 }
 
-/* ---------- Étapes : en escalier, comme la pente d'un toit ---------- */
 .etapes__titre {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
@@ -495,7 +474,6 @@ html:not(.js) .bande .bande__fleche {
   }
 }
 
-/* ---------- Avis : un seul à la fois, sur photo floutée ---------- */
 .avis {
   position: relative;
   isolation: isolate;
@@ -631,7 +609,6 @@ html:not(.js) .bande .bande__fleche {
   color: rgba(247, 247, 245, 0.65);
 }
 
-/* ---------- Mini-estimateur : phrase à trous ---------- */
 .estimateur__inner {
   max-width: 64rem;
 }
@@ -670,7 +647,6 @@ html:not(.js) .bande .bande__fleche {
   color: var(--texte-doux);
 }
 
-/* ---------- Derniers chantiers : liste éditoriale, la photo suit le survol ---------- */
 .recents__tete {
   display: flex;
   flex-wrap: wrap;
@@ -741,12 +717,10 @@ html:not(.js) .bande .bande__fleche {
   transition: opacity 0.35s, transform 0.45s var(--ease);
 }
 
-/* Sur mobile seulement : chaque ligne porte sa photo */
 .recent__photo {
   display: none;
 }
 
-/* Cadre collant : les photos se relaient en fondu */
 .recents__cadre {
   position: sticky;
   top: calc(var(--header-h) + 2rem);
@@ -783,7 +757,6 @@ html:not(.js) .bande .bande__fleche {
 }
 
 @media (min-width: 761px) {
-  /* Les lignes non survolées s'effacent un peu */
   .js .recent {
     opacity: 0.42;
   }

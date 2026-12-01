@@ -1,7 +1,3 @@
-/* ==========================================================
-   LAYOUT : conteneurs, bandeau urgence, header, footer, barres
-   ========================================================== */
-
 .conteneur {
   width: min(100% - 2 * var(--gouttiere), var(--large));
   margin-inline: auto;
@@ -11,7 +7,6 @@
   padding-block: var(--section);
 }
 
-/* ---------- Bandeau urgence (fermable) ---------- */
 .bandeau-urgence {
   position: relative;
   z-index: 60;
@@ -99,7 +94,6 @@
   100% { box-shadow: 0 0 0 0 rgba(168, 53, 43, 0); }
 }
 
-/* ---------- Header ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -108,7 +102,6 @@
   transition: background-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease);
 }
 
-/* Sur l'accueil, le header flotte au-dessus du hero */
 .page-accueil .site-header {
   margin-bottom: calc(-1 * var(--header-h));
 }
@@ -158,7 +151,6 @@
   line-height: 1;
 }
 
-/* Navigation */
 .nav__liste {
   display: flex;
   align-items: center;
@@ -293,7 +285,6 @@
   transform: none;
 }
 
-/* Pastille fine à contour (bouton Devis du header) */
 .pastille {
   display: inline-flex;
   align-items: center;
@@ -337,7 +328,6 @@
   transform: translateY(-4px) rotate(-45deg);
 }
 
-/* Menu mobile plein écran */
 @media (max-width: 1080px) {
   .menu-toggle {
     display: grid;
@@ -426,7 +416,6 @@
   }
 }
 
-/* ---------- Footer ---------- */
 .site-footer {
   position: relative;
   padding: var(--section) 0 2rem;
@@ -515,7 +504,6 @@
   }
 }
 
-/* ---------- Barre d'action mobile ---------- */
 .barre-mobile {
   display: none;
 }
@@ -540,7 +528,6 @@
     transform: translateY(110%);
   }
 
-  /* Réserver de la place pour que la barre ne masque rien */
   body:has(.barre-mobile) {
     padding-bottom: calc(4.4rem + env(safe-area-inset-bottom));
   }
@@ -565,7 +552,6 @@
     color: var(--btn-texte);
   }
 
-  /* Sans écran tactile (petite fenêtre d'ordinateur) : pas de bouton Appeler */
   html:not(.tactile) .barre-mobile {
     grid-template-columns: 1fr;
   }
@@ -575,7 +561,6 @@
   }
 }
 
-/* ---------- Bouton flottant (ordinateur) ---------- */
 .bouton-flottant {
   position: fixed;
   right: clamp(1rem, 2.5vw, 2rem);
@@ -618,7 +603,6 @@
   }
 }
 
-/* Numéros de téléphone : lien uniquement sur appareil tactile */
 html:not(.tactile) .tel-lien {
   pointer-events: none;
   text-decoration: none;

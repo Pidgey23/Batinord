@@ -1,15 +1,11 @@
-# Dépendances et build
 node_modules/
 dist/
 
-# Outils et notes de travail
 .claude/
 plan-*.md
 
-# Photos sources (avant optimisation)
 img-src/
 
-# Fichiers système
 .DS_Store
 Thumbs.db
 desktop.ini

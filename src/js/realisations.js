@@ -1,7 +1,3 @@
-// Page Réalisations : grille générée depuis realisations.json,
-// filtres combinés (type + commune) reflétés dans l'URL,
-// fiche de détail (<dialog>) avec slider avant / après.
-
 import { chargerRealisations, photoHtml, echapper } from './realisations-data.js';
 import { initAvantApres } from './before-after.js';
 
@@ -16,7 +12,6 @@ const TYPES = {
   facade: 'Façade',
 };
 
-// Rythme de la grille irrégulière (répété tous les 6 chantiers)
 const RYTHME = ['grand', '', 'haut', '', '', 'large'];
 
 const galerie = document.querySelector('[data-galerie]');
@@ -32,10 +27,6 @@ let tous = [];
 let visibles = [];
 let indexFiche = -1;
 let declencheur = null;
-
-/* ==========================================================
-   État des filtres <-> URL
-   ========================================================== */
 
 const filtres = { type: '', commune: '' };
 
@@ -54,10 +45,6 @@ function ecrireUrl(chantier) {
   const qs = p.toString();
   history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
 }
-
-/* ==========================================================
-   Grille
-   ========================================================== */
 
 function vignette(r, i) {
   const forme = RYTHME[i % RYTHME.length];
@@ -88,7 +75,6 @@ function afficher() {
     galerie.classList.remove('est-masquee');
   };
 
-  // Fondu doux entre deux filtres
   if (reduitMouvement || !galerie.children.length) rendu();
   else {
     galerie.classList.add('est-masquee');
@@ -103,7 +89,6 @@ function remplirCommunes() {
 
 boutonsType.forEach((b) => b.addEventListener('click', () => {
   filtres.type = b.dataset.type;
-  // Si la commune choisie n'a aucun chantier de ce type, on l'oublie
   if (filtres.commune && !tous.some((r) => r.commune === filtres.commune && (!filtres.type || r.type === filtres.type))) {
     filtres.commune = '';
   }
@@ -131,10 +116,6 @@ galerie.addEventListener('click', (e) => {
   ouvrirFiche(visibles.findIndex((r) => r.id === bouton.dataset.chantier));
 });
 
-/* ==========================================================
-   Fiche de détail
-   ========================================================== */
-
 function remplirFiche(r) {
   if (r.avant) {
     ficheMedia.innerHTML = `<div class="avant-apres" data-avant-apres>
@@ -150,7 +131,6 @@ function remplirFiche(r) {
     ficheMedia.innerHTML = `<div class="fiche__photo">${photoHtml(r.apres, r.alt, '(max-width: 900px) 100vw, 60vw')}</div>`;
   }
 
-  // Images de la fiche : chargement immédiat
   ficheMedia.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
 
   fiche.querySelector('[data-fiche-titre]').textContent = r.titre;
@@ -192,31 +172,23 @@ fiche.querySelector('[data-fiche-precedent]').addEventListener('click', () => na
 fiche.querySelector('[data-fiche-suivant]').addEventListener('click', () => naviguer(1));
 fiche.querySelector('[data-fiche-fermer]').addEventListener('click', () => fiche.close());
 
-// Clic sur le fond : fermeture
 fiche.addEventListener('click', (e) => {
   if (e.target === fiche) fiche.close();
 });
 
-// Flèches du clavier (sauf sur le slider, qui les utilise)
 fiche.addEventListener('keydown', (e) => {
   if (e.target.matches('input[type="range"]') || visibles.length < 2) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); naviguer(1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); naviguer(-1); }
 });
 
-// Échap est géré nativement par <dialog> ; on nettoie à la fermeture
 fiche.addEventListener('close', () => {
   document.body.classList.remove('fiche-ouverte');
   ecrireUrl();
-  // Le focus revient sur la vignette ouverte
   const actuelle = visibles[indexFiche];
   const cible = (actuelle && galerie.querySelector(`[data-chantier="${actuelle.id}"]`)) || declencheur;
   cible?.focus();
 });
-
-/* ==========================================================
-   Démarrage
-   ========================================================== */
 
 try {
   tous = (await chargerRealisations()).sort((a, b) => (b.vedette === true) - (a.vedette === true) || b.annee - a.annee);
@@ -229,6 +201,5 @@ if (tous.length) {
   const chantier = lireUrl();
   if (filtres.commune && !tous.some((r) => r.commune === filtres.commune)) filtres.commune = '';
   afficher();
-  // Lien partagé vers un chantier précis : on ouvre sa fiche
   if (chantier) ouvrirFiche(visibles.findIndex((r) => r.id === chantier));
 }

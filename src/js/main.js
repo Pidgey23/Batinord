@@ -1,13 +1,8 @@
-// Fonctions communes à toutes les pages :
-// thème, menu mobile, sous-menu, header au défilement, bandeau urgence,
-// apparitions, bouton flottant, numéros de téléphone.
-
 const html = document.documentElement;
 html.classList.add('js');
 const tactile = html.classList.contains('tactile');
 const reduitMouvement = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Thème clair / sombre (mémorisé) ---------- */
 const boutonTheme = document.querySelector('[data-theme-toggle]');
 
 function majLibelleTheme() {
@@ -23,7 +18,6 @@ boutonTheme?.addEventListener('click', () => {
 });
 majLibelleTheme();
 
-/* ---------- Menu mobile ---------- */
 const boutonMenu = document.querySelector('[data-menu-toggle]');
 const nav = document.getElementById('nav');
 
@@ -43,7 +37,6 @@ boutonMenu?.addEventListener('click', () => {
   document.body.classList.add('menu-ouvert');
 });
 
-/* ---------- Sous-menu Services ---------- */
 const boutonSousMenu = document.querySelector('[data-sous-menu]');
 const sousMenu = boutonSousMenu?.nextElementSibling;
 
@@ -55,14 +48,12 @@ boutonSousMenu?.addEventListener('click', () => {
   basculerSousMenu(boutonSousMenu.getAttribute('aria-expanded') !== 'true');
 });
 
-// Ouverture au survol sur ordinateur
 const itemDeroulant = boutonSousMenu?.closest('.nav__item');
 if (itemDeroulant && !tactile) {
   itemDeroulant.addEventListener('mouseenter', () => innerWidth > 1080 && basculerSousMenu(true));
   itemDeroulant.addEventListener('mouseleave', () => innerWidth > 1080 && basculerSousMenu(false));
 }
 
-// Fermeture au clic extérieur, à Échap et quand le focus sort
 document.addEventListener('click', (e) => {
   if (itemDeroulant && !itemDeroulant.contains(e.target) && innerWidth > 1080) basculerSousMenu(false);
 });
@@ -80,13 +71,11 @@ sousMenu?.addEventListener('focusout', (e) => {
   if (innerWidth > 1080 && !itemDeroulant.contains(e.relatedTarget)) basculerSousMenu(false);
 });
 
-/* ---------- Header au défilement ---------- */
 const header = document.querySelector('[data-header]');
 const majHeader = () => header?.classList.toggle('est-defile', scrollY > 24);
 majHeader();
 addEventListener('scroll', majHeader, { passive: true });
 
-/* ---------- Bandeau urgence (fermé pour la session) ---------- */
 const bandeau = document.querySelector('[data-bandeau-urgence]');
 let bandeauFerme = false;
 try { bandeauFerme = sessionStorage.getItem('bandeau-urgence') === 'ferme'; } catch {}
@@ -96,12 +85,10 @@ document.querySelector('[data-bandeau-fermer]')?.addEventListener('click', () =>
   try { sessionStorage.setItem('bandeau-urgence', 'ferme'); } catch {}
 });
 
-/* ---------- Numéros : lien tel: seulement sur appareil tactile ---------- */
 if (!tactile) {
   document.querySelectorAll('[data-tel]').forEach((lien) => lien.removeAttribute('href'));
 }
 
-/* ---------- Apparitions au défilement ---------- */
 const aApparaitre = document.querySelectorAll('[data-apparition]');
 if (reduitMouvement || !('IntersectionObserver' in window)) {
   aApparaitre.forEach((el) => el.classList.add('est-visible'));
@@ -117,7 +104,6 @@ if (reduitMouvement || !('IntersectionObserver' in window)) {
   aApparaitre.forEach((el) => obs.observe(el));
 }
 
-/* ---------- Bouton flottant : visible après le hero, caché près du pied de page ---------- */
 const boutonFlottant = document.querySelector('[data-bouton-flottant]');
 const pied = document.querySelector('.site-footer');
 const ctaFinal = document.querySelector('.cta-final');

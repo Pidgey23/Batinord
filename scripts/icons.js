@@ -1,5 +1,3 @@
-// Assemble un sprite SVG avec les seules icônes Lucide utilisées sur le site.
-// Usage : node scripts/icons.js  →  public/img/icons.svg
 import { readFile, writeFile } from 'node:fs/promises';
 
 const ICONES = [

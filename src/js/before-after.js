@@ -1,12 +1,7 @@
-// Slider avant / après : pointer events (souris + tactile) et clip-path.
-// Un <input type="range"> invisible garde le contrôle accessible au clavier.
-
 export function initAvantApres(conteneur) {
   const range = conteneur.querySelector('.avant-apres__range');
   let glisse = false;
 
-  // Sans ça, le navigateur lance le glisser-déposer natif de l'image
-  // et le slider s'arrête en plein mouvement
   conteneur.querySelectorAll('img').forEach((img) => { img.draggable = false; });
   conteneur.addEventListener('dragstart', (e) => e.preventDefault());
 
@@ -23,7 +18,7 @@ export function initAvantApres(conteneur) {
 
   conteneur.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
-    e.preventDefault(); // pas de sélection de texte ni de glisser d'image
+    e.preventDefault();
     glisse = true;
     conteneur.classList.add('est-actif');
     conteneur.setPointerCapture(e.pointerId);
@@ -46,7 +41,6 @@ export function initAvantApres(conteneur) {
     conteneur.classList.remove('est-actif');
   });
 
-  // Clavier : flèches, Début / Fin (comportement natif du range)
   range.addEventListener('input', () => placer(Number(range.value)));
 
   placer(Number(range.value));

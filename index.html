@@ -48,9 +48,6 @@
     {{> header}}
 
     <main id="contenu">
-      <!-- ================= HERO ================= -->
-      <!-- Une seule photo, fixe (légère parallaxe) ; le métier et la ville dans le titre,
-           un appel principal, la porte « urgence » et les preuves dès le premier écran -->
       <section class="hero" data-hero>
         <picture class="hero__photo" data-hero-photo>
           <source type="image/avif" srcset="/img/toiture-800.avif 800w, /img/toiture-1200.avif 1200w, /img/toiture-1920.avif 1920w" sizes="100vw" />
@@ -80,7 +77,6 @@
         </div>
       </section>
 
-      <!-- ================= SERVICES ================= -->
       <section class="services section" id="services" aria-labelledby="services-titre" data-services>
         <div class="conteneur services__grille">
           <h2 class="titre-section services__titre" id="services-titre">Six métiers, <em>un seul interlocuteur.</em></h2>
@@ -144,7 +140,6 @@
         </div>
       </section>
 
-      <!-- ================= CHIFFRES (phrase qui s'allume) ================= -->
       <section class="chiffres section" aria-label="Bâti'Nord en chiffres">
         <p class="chiffres__phrase conteneur" data-mots>
           En <strong data-compteur="{{anneesDepuis 2008}}">{{anneesDepuis 2008}}</strong> ans, nous avons rénové
@@ -153,7 +148,6 @@
         </p>
       </section>
 
-      <!-- ================= AVANT / APRÈS ================= -->
       <section class="chantier-phare section" aria-labelledby="chantier-titre">
         <div class="conteneur">
           <h2 class="titre-section chantier-phare__titre" id="chantier-titre" data-apparition>Le même toit, <em>trois jours plus tard.</em></h2>
@@ -175,9 +169,6 @@
         </div>
       </section>
 
-      <!-- ================= DERNIERS CHANTIERS ================= -->
-      <!-- Grande liste éditoriale : la photo change au survol ou au focus (ordinateur),
-           chaque ligne porte sa propre photo sur mobile -->
       <section class="recents section" aria-labelledby="recents-titre" data-recents>
         <div class="conteneur">
           <div class="recents__tete" data-apparition>
@@ -211,7 +202,6 @@
         </div>
       </section>
 
-      <!-- ================= COMMENT ÇA SE PASSE ================= -->
       <section class="etapes section" aria-labelledby="etapes-titre">
         <div class="conteneur">
           <h2 class="titre-section etapes__titre" id="etapes-titre" data-apparition>Comment ça <em>se passe.</em></h2>
@@ -236,7 +226,6 @@
         </div>
       </section>
 
-      <!-- ================= AVIS ================= -->
       <section class="avis" aria-labelledby="avis-titre" data-avis>
         <div class="avis__fond" aria-hidden="true">
           {{> photo nom="maison-brique" alt="" classe="avis__photo" sizes="100vw"}}
@@ -274,7 +263,6 @@
         </div>
       </section>
 
-      <!-- ================= MINI-ESTIMATEUR ================= -->
       <section class="estimateur section" aria-labelledby="estimateur-titre" data-estimateur>
         <div class="conteneur estimateur__inner">
           <h2 class="titre-section estimateur__titre" id="estimateur-titre" data-apparition>Votre budget <em>en 30 secondes.</em></h2>

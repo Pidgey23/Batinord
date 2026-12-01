@@ -12,7 +12,6 @@
     {{> header}}
 
     <main id="contenu" class="devis conteneur">
-      <!-- Colonne de gauche : promesse et réassurance -->
       <aside class="devis__aside" aria-labelledby="devis-titre">
         <h1 class="devis__titre" id="devis-titre">Votre devis, <em>gratuit et sans engagement.</em></h1>
         <p class="devis__intro">Laissez simplement votre numéro, ou décrivez votre projet en deux minutes. Julie vous rappelle sous 48&nbsp;h pour fixer une visite&nbsp;: le métré et le devis détaillé sont offerts.</p>
@@ -23,7 +22,6 @@
           <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-map-pin" /></svg> 40&nbsp;km autour de Tournai</li>
         </ul>
 
-        <!-- La preuve là où l'on hésite : un avis juste à côté du formulaire -->
         {{#with (avisPour)}}
         <figure class="avis-court devis__avis">
           <blockquote><p>{{texte}}</p></blockquote>
@@ -36,7 +34,6 @@
       </aside>
 
       <div class="devis__form-zone">
-        <!-- Deux façons de demander : un rappel en 3 champs, ou la demande détaillée -->
         <div class="modes" role="group" aria-label="Type de demande" data-modes>
           <button class="modes__choix" type="button" aria-pressed="true" aria-controls="panneau-express" data-mode="express">
             <span class="modes__nom">Être rappelé</span>
@@ -48,7 +45,6 @@
           </button>
         </div>
 
-        <!-- ================= RAPPEL EXPRESS ================= -->
         <form class="rappel" id="panneau-express" novalidate data-rappel data-panneau="express">
           <h2 class="etape-form__titre" tabindex="-1">On vous <em>rappelle.</em></h2>
           <p class="rappel__intro">Votre nom, votre numéro et le type de travaux&nbsp;: Julie vous rappelle sous 48&nbsp;h ouvrables pour en parler et fixer la visite.</p>
@@ -60,14 +56,12 @@
           <button class="btn rappel__envoyer" type="submit">Être rappelé sous 48&nbsp;h <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></button>
         </form>
 
-        <!-- ================= DEMANDE DÉTAILLÉE (4 étapes) ================= -->
         <div class="panneau" id="panneau-detail" data-panneau="detail" hidden>
         <div class="brouillon" data-brouillon hidden>
           <p>Nous avons retrouvé votre demande en cours.</p>
           <button class="lien-fleche" type="button" data-recommencer>Recommencer à zéro</button>
         </div>
 
-        <!-- Progression : les noms des étapes, l'active soulignée, la barre suit l'étape -->
         <nav class="progression" aria-label="Étapes de la demande" data-progression>
           <ol class="progression__etapes" role="list">
             <li><button type="button" data-aller="0">Travaux</button></li>
@@ -80,7 +74,6 @@
         <p class="sr-only" aria-live="polite" data-annonce></p>
 
         <form class="devis-form" novalidate data-devis-form>
-          <!-- ================= ÉTAPE 1 : TYPE DE TRAVAUX ================= -->
           <section class="etape-form" data-etape="0" aria-labelledby="titre-etape-0">
             <h2 class="etape-form__titre" id="titre-etape-0" tabindex="-1">Quels travaux&nbsp;?</h2>
             <fieldset class="champ" id="grp-types" data-requis data-erreur="Choisissez au moins un type de travaux." aria-describedby="err-types">
@@ -131,7 +124,6 @@
             </p>
           </section>
 
-          <!-- ================= ÉTAPE 2 : LE PROJET ================= -->
           <section class="etape-form" data-etape="1" aria-labelledby="titre-etape-1" hidden>
             <h2 class="etape-form__titre" id="titre-etape-1" tabindex="-1">Votre projet</h2>
             <p class="estimation-recue" data-estimation hidden></p>
@@ -185,7 +177,6 @@
             </div>
           </section>
 
-          <!-- ================= ÉTAPE 3 : OÙ ? ================= -->
           <section class="etape-form" data-etape="2" aria-labelledby="titre-etape-2" hidden>
             <h2 class="etape-form__titre" id="titre-etape-2" tabindex="-1">Où se trouve le chantier&nbsp;?</h2>
             <div class="ligne-champs ligne-champs--lieu">
@@ -196,7 +187,6 @@
             <p class="zone" data-zone aria-live="polite" hidden></p>
           </section>
 
-          <!-- ================= ÉTAPE 4 : COORDONNÉES ================= -->
           <section class="etape-form" data-etape="3" aria-labelledby="titre-etape-3" hidden>
             <h2 class="etape-form__titre" id="titre-etape-3" tabindex="-1">Comment vous joindre&nbsp;?</h2>
             {{> champ nom="nom" libelle="Nom et prénom" autocomplete="name" requis=true erreur="Indiquez votre nom."}}
@@ -220,7 +210,6 @@
             </div>
           </section>
 
-          <!-- ================= RÉCAPITULATIF ================= -->
           <section class="etape-form" data-etape="4" aria-labelledby="titre-etape-4" hidden>
             <h2 class="etape-form__titre" id="titre-etape-4" tabindex="-1">Tout est <em>juste&nbsp;?</em></h2>
             <p class="recap__intro">Relisez votre demande avant de l'envoyer. Vous pouvez encore modifier chaque partie.</p>
@@ -228,7 +217,6 @@
             <p class="erreur-envoi" data-erreur-envoi role="alert" hidden></p>
           </section>
 
-          <!-- Navigation entre étapes -->
           <div class="devis-form__nav">
             <button class="btn btn--ghost" type="button" data-precedent hidden>
               <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-left" /></svg> Précédent
@@ -243,7 +231,6 @@
         </form>
         </div>
 
-        <!-- Confirmation (commune aux deux demandes) -->
         <section class="confirmation" data-confirmation hidden aria-labelledby="confirmation-titre">
           <h2 class="confirmation__titre" id="confirmation-titre" tabindex="-1">Merci<span data-confirmation-nom></span>, <em>c'est bien reçu.</em></h2>
           <p>Julie vous rappelle sous 48&nbsp;h ouvrables pour convenir d'une visite.</p>
@@ -260,7 +247,6 @@
     {{> footer}}
 
     <script type="module" src="/src/js/main.js"></script>
-    <!-- rappel.js d'abord : il lit l'URL avant que devis.js ne la nettoie -->
     <script type="module" src="/src/js/rappel.js"></script>
     <script type="module" src="/src/js/devis.js"></script>
   </body>

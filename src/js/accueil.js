@@ -1,14 +1,8 @@
-// Page d'accueil : parallaxe du hero, bandes des services, phrase des chiffres,
-// derniers chantiers, étapes, avis, et chargement à la demande du slider et de l'estimateur.
-
 import { initAvantApres } from './before-after.js';
 import { animerCompteurs } from './counters.js';
 
 const reduitMouvement = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Hero : légère parallaxe de la photo ----------
-   La photo descend moins vite que la page. Le décalage est plafonné à la hauteur du hero :
-   ainsi, même après un saut de défilement (retour en haut), la photo est toujours à sa place. */
 const hero = document.querySelector('[data-hero]');
 const heroPhoto = hero?.querySelector('[data-hero-photo] img');
 
@@ -24,7 +18,6 @@ if (heroPhoto && !reduitMouvement) {
   majParallaxe();
 }
 
-/* ---------- Services : la bande qui passe au centre de l'écran s'ouvre ---------- */
 const listeBandes = document.querySelector('[data-bandes]');
 const bandes = listeBandes ? [...listeBandes.querySelectorAll('.bande')] : [];
 let bandeOuverte = -1;
@@ -36,8 +29,6 @@ function ouvrirBande(index) {
 }
 
 if (bandes.length) {
-  // La hauteur totale de la liste reste la même (toujours une seule bande ouverte) :
-  // on peut donc lire la progression dans la liste sans effet de « yo-yo ».
   const majBandes = () => {
     const r = listeBandes.getBoundingClientRect();
     const p = (innerHeight * 0.55 - r.top) / r.height;
@@ -47,15 +38,12 @@ if (bandes.length) {
   addEventListener('resize', majBandes);
   majBandes();
 
-  // Clavier : la bande qui reçoit le focus s'ouvre
   bandes.forEach((b, i) => b.addEventListener('focus', () => ouvrirBande(i)));
 }
 
-/* ---------- Chiffres : chaque mot s'allume au fil du défilement ---------- */
 const phrase = document.querySelector('[data-mots]');
 
 if (phrase) {
-  // Découpe le texte en mots ; les nombres (strong) restent un seul bloc
   const morceaux = [];
   [...phrase.childNodes].forEach((noeud) => {
     if (noeud.nodeType === Node.TEXT_NODE) {
@@ -82,7 +70,6 @@ if (phrase) {
     let compteursLances = false;
     const majPhrase = () => {
       const r = phrase.getBoundingClientRect();
-      // 0 quand la phrase entre par le bas, 1 quand son bas atteint le milieu de l'écran
       const debut = innerHeight * 0.85;
       const fin = innerHeight * 0.45;
       const p = Math.min(1, Math.max(0, (debut - r.top) / (debut - fin + r.height * 0.6)));
@@ -98,7 +85,6 @@ if (phrase) {
   }
 }
 
-/* ---------- Derniers chantiers : la photo suit la ligne survolée ou focalisée ---------- */
 const recents = document.querySelector('[data-recents]');
 
 if (recents) {
@@ -114,7 +100,6 @@ if (recents) {
   });
 }
 
-/* ---------- Étapes : s'allument quand elles passent le milieu de l'écran ---------- */
 const etapes = document.querySelectorAll('[data-etapes] .etape');
 if (etapes.length && !reduitMouvement && 'IntersectionObserver' in window) {
   const obs = new IntersectionObserver((entrees) => {
@@ -125,7 +110,6 @@ if (etapes.length && !reduitMouvement && 'IntersectionObserver' in window) {
   etapes.forEach((el) => el.classList.add('est-allume'));
 }
 
-/* ---------- Avis : un à la fois, ~3,5 s chacun, flèche suivant ---------- */
 const avis = document.querySelector('[data-avis]');
 
 if (avis) {
@@ -149,7 +133,6 @@ if (avis) {
   avis.querySelector('[data-avis-suivant]').addEventListener('click', () => afficher(index + 1));
 
   if (!reduitMouvement) {
-    // La barre suit exactement le temps restant de l'avis affiché
     const boucle = (t) => {
       if (visible) {
         const p = (t - debut) / DUREE;
@@ -168,10 +151,8 @@ if (avis) {
   }
 }
 
-/* ---------- Slider avant / après ---------- */
 document.querySelectorAll('[data-avant-apres]').forEach(initAvantApres);
 
-/* ---------- Estimateur : chargé seulement quand on s'en approche ---------- */
 const estimateur = document.querySelector('[data-estimateur]');
 if (estimateur) {
   new IntersectionObserver(([e], obs) => {

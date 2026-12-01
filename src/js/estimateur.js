@@ -1,6 +1,3 @@
-// Estimateur de budget : type × surface × matériau → fourchette TVAC.
-// Les prix viennent de public/data/tarifs.json (modifiable sans toucher au code).
-
 const euros = new Intl.NumberFormat('fr-BE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 const arrondir = (n) => Math.round(n / 100) * 100;
 
@@ -23,7 +20,6 @@ export async function initEstimateur(racine) {
     return;
   }
 
-  // Remplit la liste des matériaux selon le type de travaux
   const remplirMateriaux = () => {
     const type = tarifs[selType.value];
     selMateriau.replaceChildren(
@@ -44,7 +40,6 @@ export async function initEstimateur(racine) {
     const bas = arrondir(surface * m.min + type.forfait[0]);
     const haut = arrondir(surface * m.max + type.forfait[1]);
     resultat.innerHTML = `Comptez entre <strong>${euros.format(bas)}</strong> et <strong>${euros.format(haut)}</strong> TVAC.`;
-    // Pré-remplit le devis avec les choix de l'estimateur
     const params = new URLSearchParams({ type: selType.value, surface, materiau: selMateriau.value, estimation: `${bas}-${haut}` });
     lien.href = `${baseDevis}?${params}`;
     ajusterLargeur();

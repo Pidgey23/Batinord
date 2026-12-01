@@ -1,7 +1,3 @@
-// Page À propos : « le toit se construit ».
-// Le dessin reste à l'écran ; chaque date qui passe le milieu de l'écran
-// ajoute une pièce du toit (murs, charpente, lattes, isolant…).
-
 const section = document.querySelector('[data-construction]');
 
 if (section) {
@@ -10,7 +6,6 @@ if (section) {
   const reduitMouvement = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (reduitMouvement) {
-    // Pas d'animation : dessin complet et toutes les dates lisibles
     couches.forEach((c) => c.classList.add('est-visible'));
     etapes.forEach((e) => e.classList.add('est-active'));
   } else {

@@ -1,6 +1,3 @@
-// Données communes à toutes les pages (injectées dans les partials Handlebars)
-// et métadonnées propres à chaque page (titre, description, lien actif).
-
 import { readFileSync } from 'node:fs';
 import { services } from './services.data.js';
 
@@ -10,12 +7,10 @@ const photos = lireJson('./scripts/photos.json');
 const tarifs = lireJson('./public/data/tarifs.json');
 const realisations = lireJson('./public/data/realisations.json');
 
-// Prix d'appel « dès … » de chaque métier : le moins cher de ses matériaux (TVAC, indicatif)
 const prixDes = Object.fromEntries(
   Object.entries(tarifs).map(([type, t]) => [type, `dès ${Math.min(...Object.values(t.materiaux).map((m) => m.min))} €/${t.unite}`]),
 );
 
-// Derniers chantiers de l'accueil : les plus récents, un seul par type de travaux
 const nomsTypes = { toiture: 'Toiture', 'toiture-plate': 'Toiture plate', zinguerie: 'Zinguerie', isolation: 'Isolation', facade: 'Façade' };
 const chantiersRecents = [...realisations]
   .sort((a, b) => b.annee - a.annee)
@@ -37,7 +32,6 @@ export const site = {
   note: '4,9',
   nbAvis: 87,
   prixDes,
-  // Un avis court posé à côté de chaque appel à l'action, choisi selon le métier de la page
   avisCourts: {
     defaut: { texte: 'Le devis était le plus détaillé des trois que nous avions demandés. Et la facture finale correspondait au centime près.', auteur: 'Olivier et Sarah V., Ath' },
     toiture: { texte: 'Chantier propre, équipe ponctuelle, et Julie nous a aidés à monter le dossier de primes.', auteur: 'Jean-Marc L., Péruwelz' },
@@ -56,7 +50,6 @@ export const site = {
   ],
 };
 
-// Clé = chemin de la page depuis la racine du projet
 export const pages = {
   '/index.html': {
     titre: "Couvreur à Tournai : toitures, isolation et façades | Bâti'Nord",
@@ -93,7 +86,6 @@ export const pages = {
     actif: 'contact',
     communes: donneesCommunes.communes
       .filter((c) => c.km <= donneesCommunes.rayonKm)
-      // Les sections de Tournai (CP 7501 à 7548) sont résumées par « Tournai »
       .filter((c) => !(c.cp.startsWith('75') && c.cp !== '7500') && !['Ere', 'Saint-Maur'].includes(c.nom))
       .map((c) => c.nom)
       .filter((nom, i, t) => t.indexOf(nom) === i)
@@ -112,9 +104,6 @@ export const pages = {
   },
 };
 
-/* ---------- Pages services : générées depuis services.data.js ---------- */
-
-// Sérialise du JSON-LD sans risque de fermer la balise <script>
 const jsonld = (obj) => JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
 const sansBalises = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
 

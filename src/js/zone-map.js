@@ -1,7 +1,3 @@
-// Carte de la zone d'intervention (Leaflet + tuiles OpenStreetMap, sans clé).
-// Leaflet n'est chargé que lorsque la carte approche de l'écran.
-// Le fond sombre est obtenu par un filtre CSS sur les tuiles (voir pages.css).
-
 const conteneur = document.querySelector('[data-carte]');
 
 const TUILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -18,13 +14,12 @@ async function creerCarte() {
   conteneur.replaceChildren();
 
   const carte = L.map(conteneur, {
-    scrollWheelZoom: false, // la molette fait défiler la page, pas la carte
+    scrollWheelZoom: false,
     attributionControl: true,
   });
 
   L.tileLayer(TUILES, { attribution: ATTRIBUTION, maxZoom: 18 }).addTo(carte);
 
-  // Cercle de 40 km
   L.circle(centre, {
     radius: rayon,
     color: '#c7784a',
@@ -34,16 +29,13 @@ async function creerCarte() {
     fillOpacity: 0.08,
   }).addTo(carte);
 
-  // Le dépôt
   const icone = L.divIcon({ className: 'marqueur-depot', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11] });
   L.marker(centre, { icon: icone, title: "Dépôt Bâti'Nord", alt: "Dépôt Bâti'Nord" })
     .addTo(carte)
     .bindPopup("<strong>Dépôt Bâti'Nord</strong><br>Chaussée de Willemeau, Tournai");
 
-  // Emprise du cercle calculée sans projection (la carte n'a pas encore de vue)
   carte.fitBounds(L.latLng(centre).toBounds(rayon * 2), { padding: [12, 12] });
 
-  // Recadre si la taille change (rotation du téléphone…)
   new ResizeObserver(() => carte.invalidateSize()).observe(conteneur);
 }
 

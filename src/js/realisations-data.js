@@ -1,7 +1,3 @@
-// Outils partagés pour les chantiers (realisations.json) :
-// chargement, balisage des photos et vignettes. Utilisé par les pages services
-// et, plus tard, par la page Réalisations.
-
 const BASE = import.meta.env.BASE_URL;
 
 export async function chargerRealisations() {
@@ -10,7 +6,6 @@ export async function chargerRealisations() {
   return rep.json();
 }
 
-// <picture> AVIF + WebP en 3 tailles (même convention que le partial photo.hbs)
 export function photoHtml(nom, alt, sizes = '(max-width: 760px) 100vw, 50vw') {
   const srcset = (ext) => [400, 800, 1200].map((w) => `${BASE}img/${nom}-${w}.${ext} ${w}w`).join(', ');
   return `<picture>
@@ -24,7 +19,6 @@ export function echapper(texte) {
   return String(texte).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-// Vignette de chantier : photo fondue + titre + commune · année · surface
 export function vignetteHtml(r, { sizes } = {}) {
   return `<a class="chantier" href="${BASE}realisations.html?type=${r.type}&chantier=${r.id}">
     <div class="chantier__photo">${photoHtml(r.apres, r.alt, sizes)}</div>

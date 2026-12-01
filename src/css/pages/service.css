@@ -1,8 +1,3 @@
-/* ==========================================================
-   PAGES SERVICES (gabarit commun)
-   ========================================================== */
-
-/* ---------- Hero court ---------- */
 .service-hero {
   padding-top: clamp(2rem, 5vw, 4rem);
 }
@@ -76,7 +71,6 @@
   margin-top: 1.75rem;
 }
 
-/* Prix d'appel et preuves sous les boutons */
 .service-hero__preuves {
   display: flex;
   flex-wrap: wrap;
@@ -100,7 +94,6 @@
   color: var(--texte);
 }
 
-/* La photo se fond dans le fond en haut et en bas */
 .service-hero__photo {
   position: relative;
   height: clamp(18rem, 52vw, 40rem);
@@ -134,7 +127,6 @@
   }
 }
 
-/* Urgence : le numéro en très grand */
 .urgence-appel {
   margin: 1.75rem 0 1rem;
 }
@@ -169,7 +161,6 @@
   text-underline-offset: 0.12em;
 }
 
-/* ---------- Ce que nous faisons ---------- */
 .prestations__titre {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
@@ -207,7 +198,6 @@
   }
 }
 
-/* ---------- Signes d'alerte / gestes ---------- */
 .signes {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -249,7 +239,6 @@
   line-height: 1.45;
 }
 
-/* Puce : petit chevron de toit (repris du logo), discret */
 .signes__liste li::before {
   content: '';
   width: 0.9rem;
@@ -321,7 +310,6 @@
   }
 }
 
-/* ---------- Matériaux : nom … durée, en pointillés ---------- */
 .materiaux__titre {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
@@ -383,7 +371,6 @@
   }
 }
 
-/* ---------- Chantiers récents : grille irrégulière ---------- */
 .realisations-section__tete {
   display: flex;
   flex-wrap: wrap;
@@ -475,7 +462,6 @@
   }
 }
 
-/* ---------- FAQ (accordéon natif <details>) ---------- */
 .faq {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -520,7 +506,6 @@
   color: var(--accent);
 }
 
-/* Signe + qui pivote en × */
 .faq__signe {
   position: relative;
   flex-shrink: 0;
@@ -561,7 +546,6 @@
   }
 }
 
-/* ---------- Autres métiers ---------- */
 .autres-metiers {
   padding-bottom: 0;
 }

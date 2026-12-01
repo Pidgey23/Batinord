@@ -1,6 +1,3 @@
-// Prépare les photos du site : téléchargement des originaux (une seule fois),
-// puis conversion en AVIF + WebP en 3 tailles dans public/img/.
-// Usage : npm run images
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import sharp from 'sharp';
 
@@ -22,7 +19,6 @@ for (const p of photos) {
     if (!res.ok) { console.error(`✗ ${p.nom} : HTTP ${res.status}`); continue; }
     await writeFile(original, Buffer.from(await res.arrayBuffer()));
   }
-  // "grand" : tailles habituelles + 1920 px (photo utilisable en plein écran)
   const tailles = p.hero ? TAILLES_HERO : p.grand ? [...TAILLES, 1920] : TAILLES;
   for (const w of tailles) {
     const base = sharp(original).resize({ width: w, withoutEnlargement: true });
@@ -32,6 +28,5 @@ for (const p of photos) {
   console.log(`✓ ${p.nom}`);
 }
 
-// Crédits
 const lignes = photos.map((p) => `- \`${p.nom}\` : ${p.auteur}, https://unsplash.com/photos/${p.page}`);
 await writeFile(`${SORTIE}/CREDITS.md`, `# Crédits photos\n\nToutes les photos proviennent d'Unsplash (licence Unsplash, usage gratuit).\n\n${lignes.join('\n')}\n`);

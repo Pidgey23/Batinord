@@ -1,9 +1,4 @@
-/* ==========================================================
-   BASE : variables, reset, typographie
-   ========================================================== */
-
 :root {
-  /* Couleurs de la charte */
   --ardoise: #23403b;
   --papier: #f3f4f1;
   --zinc: #dde3de;
@@ -12,28 +7,25 @@
   --brique: #a8352b;
   --nuit: #0f1615;
 
-  /* Rôles (thème clair) */
   --fond: var(--papier);
   --fond-2: #e4e8e3;
   --texte: var(--encre);
   --texte-doux: #4a5753;
   --ligne: rgba(35, 64, 59, 0.16);
-  --accent: #9a4a24;          /* cuivre assombri : lisible sur fond clair */
+  --accent: #9a4a24;
   --accent-deco: var(--orange);
   --urgence: var(--brique);
-  --btn-fond: var(--encre);   /* bouton « encre sur papier » */
+  --btn-fond: var(--encre);
   --btn-texte: var(--papier);
   --header-fond: rgba(243, 244, 241, 0.86);
   --ombre: 0 18px 40px -24px rgba(15, 22, 21, 0.45);
-  --accent-photo: #f0a77a;    /* accent posé sur une photo sombre */
+  --accent-photo: #f0a77a;
   --urgence-photo: #f2a090;
-  --urgence-clair: #e06f5e;   /* rouge urgence sur fond sombre */
+  --urgence-clair: #e06f5e;
 
-  /* Typographie */
   --f-titre: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --f-texte: 'Source Sans 3', system-ui, sans-serif;
 
-  /* Espacements et mise en page */
   --gouttiere: clamp(1rem, 4vw, 3rem);
   --large: 1320px;
   --section: clamp(5rem, 12vw, 10rem);
@@ -41,14 +33,11 @@
   --rayon-pastille: 999px;
   --header-h: 72px;
 
-  /* Fondu doux des photos sur les quatre bords */
   --fondu-bords: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
     linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
 
-  /* Puce de liste : petit chevron de toit, repris du logo */
   --puce-toit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M1.5 9 8 2.5 14.5 9' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
-  /* Animation */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --duree: 0.6s;
 
@@ -69,7 +58,6 @@
   color-scheme: dark;
 }
 
-/* ---------- Reset léger ---------- */
 *,
 *::before,
 *::after {
@@ -93,7 +81,6 @@ body {
   transition: background-color 0.4s, color 0.4s;
 }
 
-/* Grain photo discret sur les fonds sombres */
 [data-theme='dark'] body::before {
   content: '';
   position: fixed;
@@ -147,7 +134,6 @@ address {
   font-style: normal;
 }
 
-/* ---------- Typographie ---------- */
 h1,
 h2,
 h3,
@@ -165,7 +151,6 @@ p {
   text-wrap: pretty;
 }
 
-/* Le mot accent des grands titres : italique, couleur chantier */
 h1 em,
 h2 em,
 h3 em,
@@ -179,7 +164,6 @@ h3 em,
   font-size: clamp(2.6rem, 1.6rem + 4.5vw, 5.5rem);
 }
 
-/* ---------- Accessibilité ---------- */
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -211,7 +195,6 @@ h3 em,
   white-space: nowrap;
 }
 
-/* ---------- Icônes Lucide (sprite) ---------- */
 .icon {
   width: 1.15em;
   height: 1.15em;

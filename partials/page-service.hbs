@@ -1,7 +1,6 @@
 <main id="contenu" class="service-page{{#if page.service.urgence}} service-page--urgence{{/if}}">
   {{#with page.service}}
 
-  <!-- ================= HERO ================= -->
   <section class="service-hero">
     <div class="service-hero__haut">
       <nav class="fil" aria-label="Fil d'Ariane">
@@ -26,7 +25,6 @@
           <a class="lien-fleche" href="{{@root.base}}realisations.html?type={{slug}}">Voir nos chantiers <svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-arrow-right" /></svg></a>
         </div>
         {{/if}}
-        <!-- Prix d'appel et preuves, juste sous les boutons -->
         <ul class="service-hero__preuves" aria-label="En bref">
           {{#if urgence}}
           <li><svg class="icon" aria-hidden="true"><use href="/img/icons.svg#i-clock" /></svg>Bâchage et mise hors d'eau sous 24 à 48&nbsp;h</li>
@@ -43,7 +41,6 @@
     </div>
   </section>
 
-  <!-- ================= CE QUE NOUS FAISONS ================= -->
   <section class="section prestations-section" aria-labelledby="prestations-titre">
     <div class="conteneur">
       <h2 class="titre-section prestations__titre" id="prestations-titre" data-apparition>Ce que <em>nous faisons.</em></h2>
@@ -58,7 +55,6 @@
     </div>
   </section>
 
-  <!-- ================= SIGNES D'ALERTE / GESTES D'URGENCE ================= -->
   <section class="section signes-section" aria-labelledby="signes-titre">
     <div class="conteneur signes">
       <div class="signes__photo" aria-hidden="true">
@@ -94,7 +90,6 @@
   </section>
 
   {{#unless urgence}}
-  <!-- ================= RÉALISATIONS (depuis realisations.json) ================= -->
   <section class="section realisations-section" aria-labelledby="realisations-titre">
     <div class="conteneur">
       <div class="realisations-section__tete">
@@ -107,7 +102,6 @@
   {{/unless}}
 
   {{#if materiaux}}
-  <!-- ================= MATÉRIAUX ================= -->
   <section class="section materiaux-section" aria-labelledby="materiaux-titre">
     <div class="conteneur">
       <h2 class="titre-section materiaux__titre" id="materiaux-titre" data-apparition>{{{materiauxTitre}}}</h2>
@@ -127,7 +121,6 @@
   </section>
   {{/if}}
 
-  <!-- ================= FAQ ================= -->
   <section class="section faq-section" aria-labelledby="faq-titre">
     <div class="conteneur faq">
       <h2 class="titre-section faq__titre" id="faq-titre" data-apparition>Vos questions, <em>nos réponses.</em></h2>
@@ -142,7 +135,6 @@
     </div>
   </section>
 
-  <!-- ================= AUTRES MÉTIERS ================= -->
   <nav class="section autres-metiers" aria-labelledby="autres-titre">
     <div class="conteneur">
       <h2 class="titre-section autres-metiers__titre" id="autres-titre" data-apparition>Nos autres <em>métiers.</em></h2>

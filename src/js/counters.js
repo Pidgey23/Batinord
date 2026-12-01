@@ -1,6 +1,3 @@
-// Chiffres animés : de 0 à la valeur cible avec requestAnimationFrame.
-// Affichage direct si l'utilisateur préfère réduire les animations.
-
 const format = new Intl.NumberFormat('fr-BE');
 
 export function animerCompteurs(elements, duree = 1600) {

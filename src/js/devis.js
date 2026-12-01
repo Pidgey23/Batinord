@@ -1,12 +1,8 @@
-// Formulaire de devis en 4 étapes + récapitulatif.
-// Validation par étape, brouillon dans localStorage, pré-remplissage depuis l'URL
-// (?type=…&surface=…), vérification de la zone avec communes.json, envoi asynchrone.
-
 import { FORMSPREE, REGLES, envoyer, brouillonUtile } from './envoi.js';
 
 const CLE_BROUILLON = 'batinord-devis';
-const DUREE_BROUILLON = 30 * 24 * 3600 * 1000; // 30 jours
-const NB_ETAPES = 4; // + le récapitulatif (index 4)
+const DUREE_BROUILLON = 30 * 24 * 3600 * 1000;
+const NB_ETAPES = 4;
 const TITRES = ['Quels travaux', 'Votre projet', 'Lieu du chantier', 'Vos coordonnées'];
 
 const reduitMouvement = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,18 +25,12 @@ let etape = 0;
 let etapeMax = 0;
 let communes = { rayonKm: 40, communes: [] };
 
-/* ==========================================================
-   Outils
-   ========================================================== */
-
-// Un champ compte s'il n'est pas dans un bloc de type masqué (étape 2)
 const pertinent = (el) => !el.closest('.bloc-type[hidden]');
 
 const normaliser = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const typesChoisis = () => [...form.querySelectorAll('[name="types"]:checked')].map((c) => c.value);
 
-// Texte d'un libellé sans la mention « (facultatif) »
 function texteLibelle(el) {
   const copie = el.cloneNode(true);
   copie.querySelectorAll('.champ__facultatif').forEach((s) => s.remove());
@@ -49,10 +39,6 @@ function texteLibelle(el) {
 
 const icone = (nom) => `<svg class="icon" aria-hidden="true"><use href="${import.meta.env.BASE_URL}img/icons.svg#i-${nom}" /></svg>`;
 
-/* ==========================================================
-   Blocs conditionnels (étape 2) et note urgence (étape 1)
-   ========================================================== */
-
 function majBlocs() {
   const types = typesChoisis();
   form.querySelectorAll('[data-bloc]').forEach((bloc) => {
@@ -60,10 +46,6 @@ function majBlocs() {
   });
   form.querySelector('[data-note-urgence]').hidden = !types.includes('urgence');
 }
-
-/* ==========================================================
-   Validation
-   ========================================================== */
 
 function afficherErreur(cible, message) {
   const nom = cible.id?.replace(/^grp-/, '') || cible.name;
@@ -74,7 +56,6 @@ function afficherErreur(cible, message) {
   p.hidden = !message;
 }
 
-// Renvoie le message d'erreur d'un champ, ou '' s'il est valide
 function verifierChamp(input) {
   const v = input.value.trim();
   const message = input.dataset.erreur || 'Ce champ est obligatoire.';
@@ -90,7 +71,6 @@ function verifierChamp(input) {
   return '';
 }
 
-// Valide une étape ; renvoie la liste des éléments en erreur
 function validerEtape(i) {
   const section = sections[i];
   const erreurs = [];
@@ -112,7 +92,6 @@ function validerEtape(i) {
   return erreurs;
 }
 
-// Efface l'erreur d'un champ dès qu'il est corrigé
 form.addEventListener('input', (e) => effacerSiValide(e.target));
 form.addEventListener('change', (e) => effacerSiValide(e.target));
 
@@ -123,10 +102,6 @@ function effacerSiValide(cible) {
   }
   if (cible.getAttribute?.('aria-invalid') === 'true' && !verifierChamp(cible)) afficherErreur(cible, '');
 }
-
-/* ==========================================================
-   Navigation entre les étapes
-   ========================================================== */
 
 function allerA(n, { focus = true } = {}) {
   etape = n;
@@ -141,7 +116,6 @@ function allerA(n, { focus = true } = {}) {
     else b.removeAttribute('aria-current');
   });
 
-  // La barre s'arrête sous le nom de l'étape affichée
   barre.style.transform = `scaleX(${Math.min(n + 1, NB_ETAPES) / NB_ETAPES})`;
 
   btnPrecedent.hidden = n === 0;
@@ -162,7 +136,6 @@ function allerA(n, { focus = true } = {}) {
   sauvegarder();
 }
 
-// Avance vers l'étape n en validant chaque étape franchie
 function avancerVers(n) {
   for (let i = etape; i < n; i++) {
     const erreurs = validerEtape(i);
@@ -194,14 +167,9 @@ boutonsEtapes.forEach((b, i) => b.addEventListener('click', () => {
   else if (i > etape) avancerVers(i);
 }));
 
-// Changer les types met à jour les blocs de l'étape 2
 form.addEventListener('change', (e) => {
   if (e.target.name === 'types') majBlocs();
 });
-
-/* ==========================================================
-   Zone d'intervention (étape 3)
-   ========================================================== */
 
 async function chargerCommunes() {
   try {
@@ -209,7 +177,6 @@ async function chargerCommunes() {
     communes = await rep.json();
     remplirListe(communes.communes);
   } catch {
-    // Sans la liste, la vérification de zone est simplement ignorée
   }
 }
 
@@ -249,7 +216,6 @@ form.elements.code_postal.addEventListener('input', () => {
   const cp = champ.value;
   const parCp = communes.communes.filter((c) => c.cp === cp);
   remplirListe(parCp.length ? parCp : communes.communes);
-  // Un seul résultat : on complète la commune
   const commune = form.elements.commune;
   if (parCp.length === 1 && !parCp.some((c) => normaliser(c.nom) === normaliser(commune.value))) {
     commune.value = parCp[0].nom;
@@ -265,11 +231,6 @@ form.elements.commune.addEventListener('input', () => {
   verifierZone();
 });
 
-/* ==========================================================
-   Récapitulatif
-   ========================================================== */
-
-// Libellé + valeur lisible de chaque champ rempli d'un conteneur
 function lignes(conteneur) {
   const resultat = [];
   conteneur.querySelectorAll('.champ').forEach((champ) => {
@@ -353,10 +314,6 @@ function construireRecap() {
   );
 }
 
-/* ==========================================================
-   Brouillon (localStorage)
-   ========================================================== */
-
 function lireValeurs() {
   const valeurs = {};
   [...form.elements].forEach((el) => {
@@ -386,7 +343,6 @@ function sauvegarder() {
   minuterie = setTimeout(() => {
     const valeurs = lireValeurs();
     try {
-      // Rien de saisi : pas de brouillon (sinon « demande en cours » s'afficherait à vide)
       if (!brouillonUtile(valeurs)) localStorage.removeItem(CLE_BROUILLON);
       else localStorage.setItem(CLE_BROUILLON, JSON.stringify({ etape, etapeMax, valeurs, date: Date.now() }));
     } catch {}
@@ -422,10 +378,6 @@ document.querySelector('[data-recommencer]').addEventListener('click', () => {
   allerA(0);
 });
 
-/* ==========================================================
-   Pré-remplissage depuis l'URL (services, estimateur)
-   ========================================================== */
-
 const PREFIXES = { toiture: 'toiture', 'toiture-plate': 'plate', isolation: 'isolation', facade: 'facade', zinguerie: 'zinc' };
 const MATERIAUX = {
   sarking: ['isolation_technique', 'exterieur'],
@@ -458,14 +410,12 @@ function preRemplirDepuisUrl() {
     if (option) option.checked = true;
   }
 
-  // Fourchette calculée par l'estimateur
   const [bas, haut] = (params.get('estimation') ?? '').split('-').map(Number);
   if (bas && haut) {
     const texte = `entre ${euros.format(bas)} et ${euros.format(haut)} TVAC`;
     form.elements.estimation.value = texte;
   }
 
-  // On nettoie l'URL pour qu'un rechargement ne réapplique pas ces valeurs
   history.replaceState(null, '', location.pathname);
   return true;
 }
@@ -478,13 +428,8 @@ function majEstimation() {
   if (v) p.querySelector('strong').textContent = v;
 }
 
-/* ==========================================================
-   Envoi
-   ========================================================== */
-
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  // Entrée dans un champ : on passe simplement à l'étape suivante
   if (etape < NB_ETAPES) return avancerVers(etape + 1);
 
   for (let i = 0; i < NB_ETAPES; i++) {
@@ -497,7 +442,6 @@ form.addEventListener('submit', async (e) => {
   btnEnvoyer.setAttribute('aria-busy', 'true');
   btnEnvoyer.disabled = true;
 
-  // Seuls les champs pertinents partent
   const donnees = new FormData();
   [...form.elements].forEach((el) => {
     if (!el.name || !pertinent(el)) return;
@@ -532,10 +476,6 @@ function confirmer() {
   confirmation.querySelector('h2').focus({ preventScroll: true });
 }
 
-/* ==========================================================
-   Démarrage
-   ========================================================== */
-
 await chargerCommunes();
 
 const brouillon = lireBrouillon();
@@ -545,12 +485,10 @@ majBlocs();
 majEstimation();
 
 if (brouillon && !depuisUrl) {
-  // On reprend là où le visiteur s'était arrêté
   noteBrouillon.hidden = false;
   etapeMax = Math.min(brouillon.etapeMax ?? 0, NB_ETAPES);
   allerA(Math.min(brouillon.etape ?? 0, NB_ETAPES), { focus: false });
 } else if (depuisUrl) {
-  // Type déjà choisi : on ouvre directement « Votre projet »
   if (brouillon) noteBrouillon.hidden = false;
   etapeMax = Math.max(brouillon?.etapeMax ?? 0, 1);
   allerA(1, { focus: false });

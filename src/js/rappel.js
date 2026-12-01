@@ -1,6 +1,3 @@
-// Page Devis : choix entre le rappel express (3 champs) et la demande détaillée (4 étapes),
-// validation et envoi du rappel express.
-
 import { FORMSPREE, REGLES, envoyer, brouillonUtile } from './envoi.js';
 
 const reduitMouvement = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,7 +5,6 @@ const boutonsModes = [...document.querySelectorAll('[data-mode]')];
 const panneaux = [...document.querySelectorAll('[data-panneau]')];
 const rappel = document.querySelector('[data-rappel]');
 
-/* ---------- Choix du mode ---------- */
 function choisirMode(mode, { focus = false } = {}) {
   boutonsModes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   panneaux.forEach((p) => { p.hidden = p.dataset.panneau !== mode; });
@@ -20,13 +16,11 @@ function choisirMode(mode, { focus = false } = {}) {
 
 boutonsModes.forEach((b) => b.addEventListener('click', () => choisirMode(b.dataset.mode, { focus: true })));
 
-// Venu d'une page service ou de l'estimateur (?type=…), ou brouillon en cours : demande détaillée
 let brouillonEnCours = false;
 try { brouillonEnCours = brouillonUtile(JSON.parse(localStorage.getItem('batinord-devis'))?.valeurs); } catch {}
 const parametres = new URLSearchParams(location.search);
 choisirMode(parametres.has('type') || parametres.has('estimation') || brouillonEnCours ? 'detail' : 'express');
 
-/* ---------- Validation ---------- */
 const champs = {
   nom: rappel.elements.rappel_nom,
   telephone: rappel.elements.rappel_telephone,
@@ -58,7 +52,6 @@ function verifier() {
   return erreurs;
 }
 
-// L'erreur disparaît dès que le champ est corrigé
 rappel.addEventListener('input', () => {
   if (rappel.querySelector('[aria-invalid="true"]')) verifier();
 });
@@ -66,7 +59,6 @@ rappel.addEventListener('change', () => {
   if (rappel.querySelector('[aria-invalid="true"]')) verifier();
 });
 
-/* ---------- Envoi ---------- */
 rappel.addEventListener('submit', async (e) => {
   e.preventDefault();
   const erreurs = verifier();
@@ -99,7 +91,6 @@ rappel.addEventListener('submit', async (e) => {
   }
 });
 
-// Même écran de confirmation que la demande détaillée
 function confirmer() {
   const prenom = champs.nom.value.trim().split(/\s+/)[0];
   const confirmation = document.querySelector('[data-confirmation]');

@@ -1,7 +1,3 @@
-/* ==========================================================
-   DEVIS : formulaire multi-étapes
-   ========================================================== */
-
 .devis {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -10,7 +6,6 @@
   padding-block: clamp(2.5rem, 6vw, 5rem) var(--section);
 }
 
-/* ---------- Colonne de gauche ---------- */
 .devis__aside {
   position: sticky;
   top: calc(var(--header-h) + 2rem);
@@ -72,7 +67,6 @@
   }
 }
 
-/* ---------- Brouillon retrouvé ---------- */
 .brouillon {
   display: flex;
   flex-wrap: wrap;
@@ -90,7 +84,6 @@
   display: none;
 }
 
-/* ---------- Progression ---------- */
 .progression {
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
@@ -129,7 +122,6 @@
   opacity: 1;
 }
 
-/* Fine barre : sa longueur va jusqu'à l'étape affichée */
 .progression__barre {
   height: 2px;
   background: var(--ligne);
@@ -145,7 +137,6 @@
   transition: transform 0.6s var(--ease);
 }
 
-/* ---------- Étapes ---------- */
 .etape-form[hidden] {
   display: none;
 }
@@ -167,7 +158,6 @@
   outline: none;
 }
 
-/* ---------- Champs ---------- */
 .champ {
   margin: 0 0 1.75rem;
   padding: 0;
@@ -310,7 +300,6 @@ textarea.champ__input {
   }
 }
 
-/* Groupes de choix : pastilles fines à contour */
 .choix {
   display: flex;
   flex-wrap: wrap;
@@ -361,7 +350,6 @@ textarea.champ__input {
   border-color: var(--urgence);
 }
 
-/* ---------- Étape 1 : types de travaux en grands mots ---------- */
 .types {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -463,7 +451,6 @@ textarea.champ__input {
   }
 }
 
-/* Notes */
 .note-urgence,
 .note-photos,
 .estimation-recue {
@@ -497,7 +484,6 @@ textarea.champ__input {
   font-weight: 600;
 }
 
-/* ---------- Étape 2 : blocs par type ---------- */
 .bloc-type {
   margin-bottom: 2.5rem;
 }
@@ -516,7 +502,6 @@ textarea.champ__input {
   padding-top: 0.5rem;
 }
 
-/* ---------- Étape 3 : zone ---------- */
 .zone {
   display: flex;
   gap: 0.75rem;
@@ -545,7 +530,6 @@ textarea.champ__input {
   font-weight: 400;
 }
 
-/* ---------- RGPD ---------- */
 .case {
   display: flex;
   align-items: flex-start;
@@ -569,7 +553,6 @@ textarea.champ__input {
   accent-color: var(--papier);
 }
 
-/* ---------- Récapitulatif ---------- */
 .recap__intro {
   margin: -0.75rem 0 2rem;
   color: var(--texte-doux);
@@ -631,7 +614,6 @@ textarea.champ__input {
   font-weight: 600;
 }
 
-/* ---------- Navigation ---------- */
 .devis-form__nav {
   display: flex;
   flex-wrap: wrap;
@@ -654,7 +636,6 @@ textarea.champ__input {
   cursor: progress;
 }
 
-/* Sur mobile : Précédent / Suivant toujours à portée de pouce */
 @media (max-width: 760px) {
   .devis-form__nav {
     position: sticky;
@@ -675,7 +656,6 @@ textarea.champ__input {
   }
 }
 
-/* ---------- Confirmation ---------- */
 .confirmation[hidden] {
   display: none;
 }
@@ -713,7 +693,6 @@ textarea.champ__input {
   margin-top: 2rem;
 }
 
-/* ---------- Avis dans la colonne de gauche ---------- */
 .devis__avis {
   margin-top: 2rem;
   max-width: 26rem;
@@ -729,7 +708,6 @@ textarea.champ__input {
   }
 }
 
-/* ---------- Deux façons de demander ---------- */
 .modes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -741,7 +719,6 @@ textarea.champ__input {
   display: none;
 }
 
-/* Deux onglets texte, soulignés par une fine barre : pas de cartes */
 .modes__choix {
   display: grid;
   gap: 0.15rem;
@@ -780,7 +757,6 @@ textarea.champ__input {
   color: var(--texte);
 }
 
-/* ---------- Rappel express ---------- */
 .rappel[hidden],
 .panneau[hidden] {
   display: none;

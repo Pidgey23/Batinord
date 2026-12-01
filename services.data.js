@@ -1,7 +1,3 @@
-// Contenu des pages services : un objet par métier.
-// Le gabarit commun est dans partials/page-service.hbs.
-// Les titres peuvent contenir un <em> (mot accent en italique orange).
-
 export const services = {
   toiture: {
     slug: 'toiture',
