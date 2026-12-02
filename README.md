@@ -1,7 +1,7 @@
 # Bâti'Nord Toitures & Façades
 
 Site vitrine d'une entreprise familiale de toiture et façade (fictive) à Tournai.
-Projet n°2 du portfolio : site statique multi-pages construit avec Vite, hébergé gratuitement sur GitHub Pages.
+Projet n°2 du portfolio : site statique multi-pages construit avec Vite, hébergé sur GitHub Pages.
 
 > ⚠️ **Projet démo, entreprise fictive.** Noms, adresse, téléphone, numéro BCE, avis, chantiers et prix sont inventés.
 
@@ -48,6 +48,8 @@ surtout sur mobile, où le client appelle souvent depuis son jardin, la tête le
 
 HTML, CSS et JavaScript vanilla (modules ES), **Vite** en multi-pages avec partiels **Handlebars**
 (header, footer, champs de formulaire… écrits une seule fois). Services gratuits : Leaflet + OpenStreetMap, Formspree, GitHub Pages.
+
+Conception et développement : Pasque Julien
 
 
 ## Crédits
